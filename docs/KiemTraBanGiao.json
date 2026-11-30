@@ -1,0 +1,13 @@
+{
+  "kiem_tra_ham": 81,
+  "kich_ban_console": 13,
+  "dong_ma_co_chu_giai": 2349,
+  "so_trang": {
+    "BaoCao_BTL_De02_Nhom3.docx": 12,
+    "DacTaVaPhanCong.docx": 6,
+    "HuongDanChayVaKiemThu.docx": 7
+  },
+  "kiem_tra_bo_cuc": "Da render va kiem tra anh tung trang sau khi chinh le va ngat trang",
+  "moi_truong": "Windows MSVC C++17",
+  "file_tam_khong_dong_goi": true
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "UI01",
+    "noi_dung": "Nap du lieu va thong ke tong hop",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Tong doanh thu: 150000",
+      "Tong ton kho: 45",
+      "Trung binh hoa don: 50000.00",
+      "So ma san pham: 6",
+      "So hoa don: 3"
+    ]
+  },
+  {
+    "id": "UI02",
+    "noi_dung": "File moi va danh sach rong",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Chua co file",
+      "Danh sach san pham rong",
+      "Danh sach hoa don rong",
+      "Trung binh hoa don: 0.00"
+    ]
+  },
+  {
+    "id": "UI03",
+    "noi_dung": "Nhap chu va so ngoai menu roi nhap lai",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Nhap so nguyen trong [0, 6]",
+      "Da luu du lieu"
+    ]
+  },
+  {
+    "id": "UI04",
+    "noi_dung": "Them sua xoa san pham qua menu",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Da them.",
+      "Da sua.",
+      "Keo sua",
+      "Gia: 6000 | Ton: 12",
+      "Da xoa."
+    ]
+  },
+  {
+    "id": "UI05",
+    "noi_dung": "Them sua xoa hoa don qua menu",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Da ghi nhan hoa don.",
+      "Tong tien: 120000",
+      "Da xoa va hoan kho.",
+      "Tong ton kho: 45"
+    ]
+  },
+  {
+    "id": "UI06",
+    "noi_dung": "Hoa don het hang khong duoc ghi nhan",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Khong du hang",
+      "Tong ton kho: 45",
+      "So hoa don: 3"
+    ]
+  },
+  {
+    "id": "UI07",
+    "noi_dung": "EOF giua hoa don bo ban nhap va luu du lieu da hoan thanh",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Ket thuc nhap (EOF)",
+      "Da luu du lieu truoc khi dung."
+    ]
+  },
+  {
+    "id": "UI08",
+    "noi_dung": "File hong khi khoi dong duoc giu nguyen",
+    "ket_qua": "PASS",
+    "exit_code": 1,
+    "dau_ra_can_co": [
+      "Khong nap duoc du lieu"
+    ]
+  },
+  {
+    "id": "UI09",
+    "noi_dung": "Minh hoa goi lan luot day du chuc nang",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "DEMO PASS",
+      "Tong ton kho: 45"
+    ]
+  },
+  {
+    "id": "UI10",
+    "noi_dung": "Bao sai tham so dong lenh",
+    "ket_qua": "PASS",
+    "exit_code": 1,
+    "dau_ra_can_co": [
+      "Cach dung:"
+    ]
+  },
+  {
+    "id": "UI11",
+    "noi_dung": "Khoang ngay sai va khoang gia dao nguoc",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Khoang ngay khong hop le.",
+      "Khoang gia bi dao nguoc."
+    ]
+  },
+  {
+    "id": "UI12",
+    "noi_dung": "Huy nhap hoa don bang ma 0",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "Da huy.",
+      "Tong ton kho: 45",
+      "So hoa don: 3"
+    ]
+  },
+  {
+    "id": "UI13",
+    "noi_dung": "Lan luot chon ca muoi muc thong ke",
+    "ket_qua": "PASS",
+    "exit_code": 0,
+    "dau_ra_can_co": [
+      "SP05 | Dau goi",
+      "SP04 | Nuoc suoi",
+      "SP06 | Sua chua",
+      "Hoa don HD01",
+      "Hoa don HD03",
+      "So ket qua: 3",
+      "So ket qua: 4",
+      "Tong doanh thu: 150000",
+      "Doanh thu: 70000"
+    ]
+  }
+]

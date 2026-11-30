@@ -1,0 +1,62 @@
+[
+  {
+    "part": "[Content_Types].xml",
+    "bytes": 1445,
+    "sha256": "72e1a7e789e238175e21a964870a263fd2426d6877bd868693e211a4eb23e587"
+  },
+  {
+    "part": "_rels/.rels",
+    "bytes": 590,
+    "sha256": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df"
+  },
+  {
+    "part": "word/_rels/document.xml.rels",
+    "bytes": 950,
+    "sha256": "88f80560ab13c082cc73a423a90131d6040dbb0ef7e655d797a214a2f481cf8f"
+  },
+  {
+    "part": "word/document.xml",
+    "bytes": 17815,
+    "sha256": "9dc4986fad77e991f2ec52b5d54b4d74973b2bcc7c8b8e5070e54cb624e71e18"
+  },
+  {
+    "part": "word/theme/theme1.xml",
+    "bytes": 6795,
+    "sha256": "95e9db2278364c40d924d624dc9865105d277c22ddee7b3f459b069338b8c56a"
+  },
+  {
+    "part": "word/settings.xml",
+    "bytes": 3194,
+    "sha256": "1b79161731eda3b0f3c2b86b88d8fd795368e616d5c6ba4caedd9651bf1c3c23"
+  },
+  {
+    "part": "word/webSettings.xml",
+    "bytes": 497,
+    "sha256": "e11ebe0889ebff05d314864417a50934efcf197349d9f3a89802be3076fa2a73"
+  },
+  {
+    "part": "word/styles.xml",
+    "bytes": 30978,
+    "sha256": "c5249c2acd527d016f3b9e2abbed22bf8ac03ee04b03bad4686efad3ef4ad959"
+  },
+  {
+    "part": "docProps/core.xml",
+    "bytes": 709,
+    "sha256": "017bfdac200ffefe978c1be55ad6c3478442f273ac5607bfef88e2eed8271a48"
+  },
+  {
+    "part": "word/numbering.xml",
+    "bytes": 14154,
+    "sha256": "9ddd17e1e829bddc62096d5de2fa4220249316618613f339a2bff47f2a82a74f"
+  },
+  {
+    "part": "word/fontTable.xml",
+    "bytes": 2325,
+    "sha256": "4c819243b8552397d6c43ec17ef10f9576f92295aec43b7709edc5ead26a6974"
+  },
+  {
+    "part": "docProps/app.xml",
+    "bytes": 990,
+    "sha256": "43a9cd4e8bad669b360be7b18e161750138c3eeda4f93cfd6858f0adc39e0cba"
+  }
+]
