@@ -62,6 +62,8 @@ TK15	PASS	Chan ngay dao nguoc va ngay sai
 TK16	PASS	Khoang khong co hoa don tra 0
 TK17	PASS	In tat ca hoa don dong hang nho nhat
 TK18	PASS	So sanh ngay qua ranh gioi thang
+TK19	PASS	Dau ra cua so giu du hai san pham dong gia thap nhat
+TK20	PASS	Dau ra cua so dung du lieu dang dung sau khi them hoa don
 FILE01	PASS	Luu va doc du lieu rong
 FILE02	PASS	Luu doc khop tat ca truong khong tru kho lan hai
 FILE03	PASS	Ghi de file cu va nap nhieu lan khong nhan doi

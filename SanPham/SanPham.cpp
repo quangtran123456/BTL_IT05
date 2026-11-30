@@ -132,11 +132,10 @@ bool xoaSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd,
     return true;
 }
 
-void inSanPham(const SanPham& sp)
+void inSanPham(const SanPham& sp, std::ostream& out)
 {
-    std::cout << sp.ma << " | " << sp.ten << " | " << sp.loai << " | "
-              << sp.donVi << " | Gia: " << sp.donGia << " | Ton: " << sp.tonKho
-              << '\n';
+    out << sp.ma << " | " << sp.ten << " | " << sp.loai << " | " << sp.donVi
+        << " | Gia: " << sp.donGia << " | Ton: " << sp.tonKho << '\n';
 }
 
 void inDanhSachSanPham(const DanhSachSanPham& ds)

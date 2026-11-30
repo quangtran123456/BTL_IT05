@@ -325,16 +325,16 @@ bool xoaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& ma,
     return true;
 }
 
-void inHoaDon(const HoaDon& hd)
+void inHoaDon(const HoaDon& hd, std::ostream& out)
 {
-    std::cout << "Hoa don " << hd.ma << " | " << hd.ngay << '\n';
+    out << "Hoa don " << hd.ma << " | " << hd.ngay << '\n';
     for (NodeChiTiet* p = hd.chiTiet; p; p = p->next)
     {
-        std::cout << "  " << p->data.maSP << " | " << p->data.tenSP << " | "
-                  << p->data.soLuong << " x " << p->data.donGia << " = "
-                  << p->data.soLuong * p->data.donGia << '\n';
+        out << "  " << p->data.maSP << " | " << p->data.tenSP << " | "
+            << p->data.soLuong << " x " << p->data.donGia << " = "
+            << p->data.soLuong * p->data.donGia << '\n';
     }
-    std::cout << "Tong tien: " << hd.tongTien << " VND\n";
+    out << "Tong tien: " << hd.tongTien << " VND\n";
 }
 
 void inDanhSachHoaDon(const DanhSachHoaDon& ds)

@@ -22,6 +22,7 @@ IMG = ROOT/'docs/images'
 TEMPLATE = ROOT/'tools/templates/BaoCaoMau.docx'
 AUTO = list(csv.DictReader((ROOT/'docs/KetQuaTuDong.tsv').open(encoding='utf-8'),delimiter='\t'))
 UI = json.loads((ROOT/'docs/KetQuaConsole.json').read_text(encoding='utf-8'))
+GUI = list(csv.DictReader((ROOT/'docs/KetQuaGiaoDien.tsv').open(encoding='utf-8'),delimiter='\t'))
 TOTAL = len(AUTO) + len(UI)
 
 
@@ -250,7 +251,7 @@ def report():
     p(d,'Cả nhóm thống nhất giao diện hàm, cùng đọc DungChung và đối chiếu bản giải thích từng dòng trước khi bảo vệ. Danh sách họ tên trên bìa cần được điền và sắp theo quy tắc của lớp.')
 
     page(d,'1 XÁC ĐỊNH BÀI TOÁN',1)
-    p(d,'Đề tài xây dựng chương trình console quản lý bán hàng siêu thị theo chủ đề 02 của học phần IT05. Chương trình quản lý hai đối tượng chính là sản phẩm và hóa đơn; mỗi hóa đơn có danh sách chi tiết sản phẩm được bán.')
+    p(d,'Đề tài xây dựng chương trình C++ quản lý bán hàng siêu thị theo chủ đề 02 của học phần IT05. Giao diện cửa sổ Windows dùng để thao tác và demo; bản console dùng cùng nghiệp vụ. Chương trình quản lý sản phẩm và hóa đơn; mỗi hóa đơn có danh sách chi tiết sản phẩm được bán.')
     p(d,'Người dùng có thể nhập, xem, thêm, sửa, xóa, tìm và sắp xếp sản phẩm; lập, sửa, hủy hóa đơn; xem doanh thu và hàng tồn. Danh sách liên kết đơn được tự cài đặt cho cả ba loại danh sách.')
     table(d,['Tiêu chí đề bài','Cài đặt','Điểm'],[
         ['Nhập in và đọc lưu','Hai nghiệp vụ và bản lưu chung','2'],['Thêm sửa xóa','Sản phẩm và hóa đơn','1,5'],
@@ -305,7 +306,7 @@ def report():
     picture(d,'luong_hoa_don.png',width=14,caption='Hình 3 Luồng xử lý hóa đơn trước khi thay đổi dữ liệu')
     p(d,'Tồn mới = tồn hiện tại + lượng cũ - lượng mới. Khi thêm, lượng cũ bằng 0; khi xóa, lượng mới bằng 0. Kiểm tra toàn bộ trước khi cập nhật để một dòng hết hàng không làm trừ kho các dòng còn lại.')
     p(d,'Ví dụ kho 8, bán 3 còn 5; sửa thành 6 thì 5 + 3 - 6 = 2. Sửa tiếp thành 9 cho kết quả -1 nên từ chối, kho vẫn 2. Xóa hóa đơn bán 6 thì kho trở lại 8. Hoàn kho vượt giới hạn cũng bị từ chối toàn bộ.')
-    p(d,'Sửa là nhập lại toàn bộ nội dung. Dòng giữ nguyên mã sản phẩm dùng tên và giá bán cũ; dòng mới dùng giá hiện tại. Bản nháp được giải phóng nếu sai hoặc hủy; thành công thì danh sách hóa đơn nhận quyền sở hữu các node chi tiết.')
+    p(d,'Sửa là nhập lại toàn bộ nội dung. Dòng giữ nguyên mã sản phẩm dùng tên và giá bán cũ; dòng mới dùng giá hiện tại. Nếu sai, cửa sổ giữ nháp để sửa, console bỏ nháp. Khi hủy thì giải phóng; thành công danh sách hóa đơn nhận quyền sở hữu các node chi tiết.')
 
     page(d,'3.3 Thống kê ngày và đọc lưu file')
     p(d,'Tổng và đếm: duyệt từng node, cộng tiền hoặc tồn, tăng bộ đếm. Trung bình = tổng tiền / số hóa đơn, ép sang double trước khi chia; danh sách rỗng trả 0. Cực trị: lấy node đầu làm mốc, duyệt tìm giá trị cực trị, duyệt lại để in mọi trường hợp đồng hạng.')
@@ -331,7 +332,7 @@ def report():
     excerpt(d,'SanPham/SanPham.cpp','timSanPham',40)
     p(d,'p bắt đầu ở node đầu. Điều kiện p kiểm tra còn node. p->data.ma lấy mã trong node; bằng mã cần tìm thì trả địa chỉ p. Không gặp mã nào thì trả nullptr.')
     excerpt(d,'HoaDon/HoaDon.cpp','kiemTraKho',40)
-    p(d,'soLuongCu là lượng đã bán trước khi sửa; soLuongMoi là lượng muốn bán sau khi sửa. Hàm soLuongTrongHoaDon trả 0 nếu không có dòng hàng. Vòng lặp chỉ tính thử; capNhatKho được gọi sau khi kiểm tra hết. Bản chú giải docs/GiaiThichTungDong.html giải thích toàn bộ 19 tệp .h/.cpp theo số dòng.')
+    p(d,'soLuongCu là lượng đã bán trước khi sửa; soLuongMoi là lượng muốn bán sau khi sửa. Hàm soLuongTrongHoaDon trả 0 nếu không có dòng hàng. Vòng lặp chỉ tính thử; capNhatKho được gọi sau khi kiểm tra hết. Bản chú giải docs/GiaiThichTungDong.html giải thích toàn bộ mã .h/.cpp, gồm cả phần cửa sổ, theo số dòng.')
 
     page(d,'5 KIỂM THỬ LẬP BỘ TEST',1)
     h(d,'5.1 Dữ liệu mẫu và kết quả mong đợi')
@@ -360,7 +361,7 @@ def report():
         ['FILE02','Lưu rồi đọc bản lưu','Mọi trường khớp, không trừ kho thêm.'],['UI07','Hết đầu vào sau dòng 1 của bản nháp','Bỏ HD04 đang nhập; giữ ba hóa đơn hoàn thành.'],
         ['UI08','Khởi động bằng file sai tiêu đề','Dừng và giữ nguyên file hỏng.']], [1.8,6.5,7.7])
     p(d,'Với thao tác thất bại, bộ test chụp toàn bộ sản phẩm, hóa đơn, chi tiết trước và sau để so sánh. Vì vậy việc báo lỗi đúng nhưng lỡ sửa một phần kho vẫn làm ca test thất bại.')
-    p(d,'Test chỉ xác nhận các trường hợp đã chạy trong môi trường bàn giao. Chưa kiểm tra tính chịu tải nhiều người dùng hoặc mọi sự cố phần cứng, vì đây là chương trình console đơn tiến trình.')
+    p(d,'Test xác nhận các trường hợp đã chạy trong môi trường bàn giao. Chưa kiểm tra tính chịu tải nhiều người dùng hoặc mọi sự cố phần cứng. Chương trình phục vụ một người dùng, mỗi file chỉ được một tiến trình mở để ghi.')
 
     page(d,'6 TỐI ƯU HÓA CHƯƠNG TRÌNH',1)
     p(d,'Code được tổ chức thành hàm theo nghiệp vụ, dùng lại hàm tìm, đếm và kiểm tra thay vì chép cùng một đoạn vào nhiều menu. Thành tiền được tính khi cần để không có thêm trường dữ liệu dễ lệch. Các hàm thống kê chỉ duyệt danh sách, không sắp xếp để tìm cực trị.')
@@ -368,8 +369,9 @@ def report():
     p(d,'Selection Sort có O(n²) nhưng dễ hiểu, không cần mảng phụ và đủ cho quy mô giới hạn. Nếu dữ liệu lớn, có thể thay bằng Merge Sort trên danh sách hoặc thêm bảng tra mã; các lựa chọn đó chưa được đưa vào để giữ cách cài đặt ở mức cơ bản.')
     h(d,'Kết luận và hướng phát triển')
     p(d,'Chương trình đã thể hiện danh sách liên kết đơn cho hai đối tượng chính và danh sách chi tiết lồng trong hóa đơn. Các nhóm nhập xuất, CRUD, tìm kiếm, sắp xếp, cực trị, tổng trung bình đếm và thống kê điều kiện đều có chức năng gọi được từ menu và demo.')
-    p(d,'Hướng phát triển: tách nghiệp vụ nhập hàng/kiểm kê, bổ sung khách hàng và khuyến mãi, hỗ trợ sắp xếp tiếng Việt theo từ điển, giao diện đồ họa, cơ sở dữ liệu và phân quyền. Khi mở rộng cần giữ nguyên nguyên tắc kiểm tra toàn bộ hóa đơn trước khi cập nhật kho.')
+    p(d,'Hướng phát triển: tách nghiệp vụ nhập hàng/kiểm kê, bổ sung khách hàng và khuyến mãi, hỗ trợ sắp xếp tiếng Việt theo từ điển, cơ sở dữ liệu và phân quyền. Khi mở rộng cần giữ nguyên nguyên tắc kiểm tra toàn bộ hóa đơn trước khi cập nhật kho.')
 
+    giao_dien(d, 'report')
     page(d,'TÀI LIỆU THAM KHẢO',1)
     p(d,'1. Trường Đại học Mở Hà Nội. Tệp 2021.05-CTDL-Đề BTL.pdf trong bộ tài liệu IT05. Sử dụng trang chủ đề 02 để xác định đối tượng, cấu trúc dữ liệu, nhóm chức năng và yêu cầu báo cáo.')
     p(d,'2. Trường Đại học Mở Hà Nội. Tệp 2021.05-CTDL-Báo cáo mẫu.doc. Sử dụng trang bìa, khổ giấy, lề và bố cục sáu phần làm mẫu báo cáo.')
@@ -428,7 +430,7 @@ def specification():
     page(d,'TV2 Bản nháp và cách đọc con trỏ')
     excerpt(d,'HoaDon/HoaDon.cpp','kiemTraKho',40)
     p(d,'soLuongCu và soLuongMoi có tên đúng với ý nghĩa: lượng trước và sau khi sửa. Hàm nhỏ soLuongTrongHoaDon tìm một dòng và trả lượng; không có hóa đơn hoặc không có dòng thì trả 0. Ví dụ tồn 5, lượng cũ 3, lượng mới 6 thì tồn mới = 5 + 3 - 6 = 2.')
-    p(d,'Quyền sở hữu: nháp tạo các node chi tiết. Thành công thì node hóa đơn nhận chúng, đặt nhap.chiTiet = nullptr. Thất bại hoặc người dùng hủy thì giải phóng nháp. giaiPhongHoaDon là dọn bộ nhớ khi thoát, còn xoaHoaDon là hủy giao dịch có hoàn kho; hai hàm có mục đích khác nhau.')
+    p(d,'Quyền sở hữu: nháp tạo các node chi tiết. Thành công thì node hóa đơn nhận chúng, đặt nhap.chiTiet = nullptr. Nếu sai, cửa sổ giữ nháp để sửa, console bỏ nháp. Hủy nháp thì giải phóng. giaiPhongHoaDon dọn bộ nhớ khi thoát; xoaHoaDon hủy giao dịch có hoàn kho.')
     p(d,'Khi thi: vẽ HD01 có hai dòng; tính tiền tay; chạy thêm, sửa tăng, sửa giảm, thử thiếu hàng ở dòng thứ hai và xóa. Giải thích vì sao chưa trừ kho trong themDong và vì sao hai bản HoaDon không được tùy ý cùng sở hữu một con trỏ chiTiet.')
     p(d,'Bản đầy đủ: lọc HoaDon trong docs/GiaiThichTungDong.html. Test nằm trong HoaDon/TestHoaDon.cpp. Các ca HD03, HD05, HD08 đến HD12 là chuỗi quan trọng nhất để tập giải thích tiền và kho.')
 
@@ -463,6 +465,7 @@ def specification():
     p(d,'Bàn giao giữa người viết: không đổi tên trường/hàm ở .h tùy ý; mọi thay đổi giá và tồn phải theo giới hạn chung; không giữ con trỏ sản phẩm để dùng sau khi sắp xếp; không sao chép sở hữu chi tiết; không đọc file bằng cách bán lại.')
     p(d,'Phân biệt phần cần học: .cpp nghiệp vụ là thuật toán chính; Test...cpp là mã kiểm tra; tools/tao_tai_lieu.py và tao_chu_giai.py chỉ tạo tài liệu, không phải phần thuật toán cần trình bày trong môn học.')
     p(d,'Thông tin cần nhóm điền trước khi nộp: họ tên, mã sinh viên, lớp, giảng viên và logo nếu yêu cầu. Thư mục nộp đổi theo quy tắc CTDL-BTL-02-HoTenSinhVien hoặc hướng dẫn cụ thể của lớp.')
+    giao_dien(d, 'specification')
     d.save(OUT/'DacTaVaPhanCong.docx')
 
 
@@ -472,6 +475,7 @@ def testing():
     p(d,'Cần Windows PowerShell và g++ hỗ trợ C++17 hoặc Visual Studio C++ Build Tools. Mở cửa sổ lệnh tại thư mục chứa README.md; không chạy từ riêng thư mục SanPham hoặc HoaDon.')
     code(d,'.\\build.ps1 -Test\n.\\build\\SieuThi.exe\n.\\build\\SieuThi.exe --demo')
     p(d,'Nếu PowerShell chặn chạy script, dùng: powershell -ExecutionPolicy Bypass -File .\\build.ps1 -Test. Lệnh chỉ áp dụng cho tiến trình này. Không cần tải thư viện C++ ngoài.')
+    giao_dien(d, 'testing')
     h(d,'Chạy phần của từng người')
     code(d,'.\\build\\KiemThu.exe SanPham\n.\\build\\KiemThu.exe HoaDon\n.\\build\\KiemThu.exe ThongKe\n.\\build\\KiemThu.exe LuuTru')
     p(d,f'Kết quả bàn giao ngày 30/11/2026: {len(AUTO)}/{len(AUTO)} kiểm tra hàm và {len(UI)}/{len(UI)} kịch bản menu đạt, tổng {TOTAL} PASS. Biên dịch bằng MSVC trên Windows. Các lệnh g++ và CMake trong README là lựa chọn tự biên dịch, chưa được chạy ở máy Linux/macOS trong lần bàn giao này.')
@@ -525,9 +529,37 @@ def testing():
         ['Không đọc được data','Đứng tại thư mục gốc hoặc truyền đường dẫn file cụ thể.'],['Trùng mã hoặc không đủ kho','Kiểm tra dữ liệu đầu vào, không sửa code để bỏ điều kiện.'],
         ['Không lưu được','Kiểm tra thư mục có quyền ghi, file không bị khóa; khắc phục rồi chọn lưu lại.'],
         ['Tên tiếng Việt tìm không ra','Gõ đúng dấu; chỉ chữ ASCII được bỏ phân biệt hoa thường.'],['Thay code xong tài liệu sai dòng','Chạy tools/tao_chu_giai.py để tạo lại phụ lục số dòng.']], [5,11])
-    p(d,'Trước khi nộp: biên dịch lại → chạy toàn bộ test → chạy demo → thử menu trên bản sao → điền thông tin bìa → xem mục lục và các trang báo cáo → đổi tên thư mục nộp. Nên mang cả mã nguồn, dữ liệu mẫu, script build và ba tài liệu Word.')
-    p(d,'Bộ test chưa chứng minh khả năng làm việc nhiều người dùng, chịu tải lớn hoặc mọi tình huống mất điện. Chương trình và kết quả hiện phục vụ phạm vi bài tập console một người dùng, có giới hạn dữ liệu được ghi rõ trong README và đặc tả.')
     d.save(OUT/'HuongDanChayVaKiemThu.docx')
+
+
+def giao_dien(d, loai):
+    h(d,'Giao diện cửa sổ Windows')
+    p(d,'Bấm đúp ChayChuongTrinh.bat để mở cửa sổ hoặc chạy .\\build\\SieuThiGiaoDien.exe từ thư mục dự án. ChayDemo.bat mở bản sao tại build/demo-gui/SieuThi.txt để tập. Đường dẫn đang dùng hiện ở đầu cửa sổ. Đóng chương trình trước khi biên dịch lại để tránh khóa file EXE.')
+    p(d,'Ba trang Sản phẩm, Hóa đơn, Thống kê có bảng, ô nhập và nút thao tác. Cửa sổ viết bằng Win32 C++, không cần thư viện ngoài. Bảng chỉ hiển thị; nguồn dữ liệu chính vẫn là các node danh sách liên kết đơn. Bản console vẫn có thể chạy bằng ChayConsole.bat.')
+    if loai in ('report','specification'):
+        table(d,['Người','Phần giao diện sở hữu','Nhiệm vụ'],[
+            ['TV1','SanPham/GiaoDienSanPham.cpp','Đọc ô; gọi CRUD và Selection Sort; cập nhật bảng sản phẩm.'],
+            ['TV2','HoaDon/GiaoDienHoaDon.cpp','Bản nháp chi tiết; thêm/sửa/hủy hóa đơn; xem và tìm hóa đơn.'],
+            ['TV3','ThongKe/GiaoDienThongKe.cpp và GiaoDien/','Tham số thống kê; cửa sổ chung; sự kiện; lưu và đọc file.']],[1.4,7.0,7.6])
+        p(d,'Windows gửi mã nút qua WM_COMMAND, chương trình gọi hàm xuLy của trang. WM_NOTIFY báo dòng bảng vừa chọn. HWND là mã nhận diện control. std::ostream& out mặc định là console; cửa sổ truyền ostringstream để nhận chuỗi kết quả từ cùng thuật toán thống kê. Không sao chép node nháp bằng con trỏ sở hữu của hóa đơn gốc.')
+    if loai == 'testing':
+        table(d,['Trang','Trình tự thao tác cơ bản'],[
+            ['Sản phẩm','Nhập mới → điền sáu ô → Thêm. Chọn dòng → đổi ô → Sửa đã chọn. Chọn tiêu chí, tăng/giảm → Sắp xếp. Tìm mã/tên → Tìm; Hiện tất cả để bỏ lọc.'],
+            ['Hóa đơn','Nhập mới → mã và ngày → chọn hàng, số lượng → Thêm dòng hàng → Thêm HD. Muốn đổi lượng: chọn chi tiết, Bỏ dòng đã chọn, thêm lại; bấm Sửa HD để ghi. Hủy HD và hoàn kho phải xác nhận.'],
+            ['Thống kê','Chọn nội dung. Tổng hợp/cực trị/hết hàng không cần ô A B. Tồn thấp hoặc HD lớn hơn ngưỡng dùng A; giá và ngày dùng cả A B. Bấm Xem kết quả.'],
+            ['File','Lưu dữ liệu ghi các hóa đơn đã hoàn tất. Đọc lại file hỏi xác nhận rồi bỏ thay đổi và bản nháp. Đóng cửa sổ hỏi lưu nếu có dấu sao.']],[2.6,13.4])
+        p(d,'Ngày nhập dd/mm/yyyy; tiền và lượng nhập số nguyên không có dấu phân cách hàng nghìn. Nháp chưa trừ kho. Không mở đồng thời hai bản chương trình trên một file. Hướng dẫn đầy đủ và kịch bản bảo vệ ở docs/HuongDanGiaoDien.md.')
+        h(d,'Kiểm thử sự kiện cửa sổ')
+        p(d,f'Đã chạy {len(GUI)} ca bên dưới bằng KiemThuGiaoDien.exe, được build.ps1 -Test gọi tự động. Test tạo control thật nhưng không hiện cửa sổ, gửi sự kiện nút và kiểm tra bảng, node, tiền, tồn và file. Riêng bản test tự đồng ý xác nhận và ghi thông báo lỗi vào chuỗi; bản sử dụng bình thường vẫn hiện hộp hỏi. Bản ghi: docs/KetQuaGiaoDien.tsv. Cần quan sát trực tiếp để đánh giá bố cục và thao tác bàn phím.')
+        table(d,['Mã','Nội dung kiểm tra','Kết quả'],[[x['Ma'],x['Noi dung kiem tra'],x['Ket qua']] for x in GUI],[1.6,12.8,1.6])
+    else:
+        p(d,f'Kiểm thử bổ sung cho cửa sổ có {len(GUI)} ca PASS: nạp bảng, tìm, bản nháp chưa trừ kho, thêm/sửa/hủy hóa đơn, lỗi số, vượt kho, ngày sai, lưu và đọc lại. Chi tiết ở docs/KetQuaGiaoDien.tsv và tài liệu hướng dẫn chạy.')
+    if loai != 'specification':
+        p(d,'Demo ba người: TV1 thêm SP07 giá 5000 tồn 10, tìm và sắp xếp. TV2 lập HD07 bán 3 thì tổng 15000 tồn 7; sửa thành 5 thì tổng 25000 tồn 5; hủy thì tồn về 10. TV3 chạy thống kê, thử dữ liệu sai, lưu rồi mở lại. Mỗi người mở đúng file nghiệp vụ và file giao diện của mình để giải thích nút gọi hàm nào.')
+    if loai in ('report','testing'):
+        for name, caption in [('ui_san_pham.png','Giao diện sản phẩm chụp từ chương trình đang chạy'),('ui_hoa_don.png','Giao diện hóa đơn với bảng chi tiết chụp từ chương trình đang chạy'),('ui_thong_ke.png','Giao diện thống kê chụp từ chương trình đang chạy')]:
+            if (IMG/name).exists():
+                picture(d,name,width=15.5,caption=caption)
 
 
 def contract():

@@ -4,16 +4,18 @@ Chương trình C++ quản lý bán hàng siêu thị, dùng **danh sách liên 
 
 Code dùng định dạng thống nhất: thụt 4 dấu cách, dấu `{` và `}` nằm riêng dòng, mỗi câu lệnh một dòng, có dòng trống giữa các hàm. File `.clang-format` lưu quy tắc này để IDE có thể định dạng lại cùng kiểu.
 
-## Chạy nhanh trên Windows
+## Chạy giao diện cửa sổ trên Windows
 
 Mở PowerShell **tại thư mục chứa README này**:
 
 ```powershell
-.\build.ps1
-.\build\SieuThi.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Test
+.\build\SieuThiGiaoDien.exe
 ```
 
-Bản đóng gói có sẵn chương trình đã biên dịch; có thể mở `ChayChuongTrinh.bat` để chạy nhanh trên Windows.
+Bấm đúp **ChayChuongTrinh.bat** để mở cửa sổ có ba trang **Sản phẩm, Hóa đơn, Thống kê**. Có bảng, ô nhập và nút thao tác; không cần cài thư viện giao diện ngoài. Bấm **ChayDemo.bat** để tập trên bản sao dữ liệu trong `build/demo-gui/SieuThi.txt`.
+
+Đọc [hướng dẫn cửa sổ và kịch bản thi cho ba người](docs/HuongDanGiaoDien.md). **Đóng ứng dụng trước khi biên dịch lại** để tránh lỗi file EXE đang được sử dụng. Console vẫn mở bằng `ChayConsole.bat` hoặc `.\build\SieuThi.exe`.
 
 Cần g++ hỗ trợ C++17 hoặc Visual Studio có bộ công cụ C++. Script tự chọn bộ biên dịch đã cài. Nếu PowerShell chặn script, chạy riêng lần này:
 
@@ -29,6 +31,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Test
 | TV2 | `HoaDon/` | Node hóa đơn và chi tiết, thêm/sửa/xóa, 2 tìm kiếm, tiền và tồn kho |
 | TV3 | `ThongKe/`, `ChuongTrinh/` | 4 cực trị, 5 tổng/trung bình/đếm, 5 thống kê điều kiện, menu, file và tích hợp |
 | Cùng đọc | `DungChung/` | Nhập an toàn, mã hợp lệ, ngày nhuận và các giới hạn |
+
+Giao diện cũng chia theo nghiệp vụ: `SanPham/GiaoDienSanPham.cpp`, `HoaDon/GiaoDienHoaDon.cpp`, `ThongKe/GiaoDienThongKe.cpp`. `GiaoDien/` chứa cửa sổ chính và các hàm tạo ô, nút, bảng; TV3 tích hợp. Mỗi trang gọi lại các hàm xử lý cũ, dữ liệu chính vẫn là danh sách liên kết đơn.
 
 Mỗi nghiệp vụ có `.h`, `.cpp`, file `Test...cpp` và `HuongDan.md` riêng. Giữ cả dự án khi chạy vì hóa đơn cần tra sản phẩm; chia phần **theo người phụ trách**, không chép ba phiên bản dữ liệu khác nhau.
 
@@ -51,6 +55,7 @@ Quy cách hiện tại: A4, lề trái 3 cm, phải 2 cm, trên và dưới 2 cm
 
 ```powershell
 .\build.ps1 -Test
+.\build\SieuThiGiaoDien.exe
 .\build\KiemThu.exe SanPham
 .\build\KiemThu.exe HoaDon
 .\build\KiemThu.exe ThongKe
@@ -59,6 +64,8 @@ Quy cách hiện tại: A4, lề trái 3 cm, phải 2 cm, trên và dưới 2 cm
 ```
 
 Kiểm thử menu: `python tools/kiem_thu_console.py` bằng Python 3, sau khi biên dịch. Các test dùng bản sao ở `build/`, không sửa dữ liệu mẫu. Bản ghi lần kiểm tra bàn giao nằm trong `docs/KetQuaTuDong.tsv`, `docs/KetQuaConsole.json`, `docs/KetQuaBienDichVaTest.txt`, `docs/KetQuaDemo.txt`.
+
+`-Test` còn chạy `KiemThuGiaoDien.exe`: tạo các control Windows thật nhưng không mở cửa sổ, gửi sự kiện nút và kiểm tra dữ liệu/bảng sau thao tác. Xem từng ca ở `docs/KetQuaGiaoDien.tsv`. Trong bản test, hộp xác nhận tự đồng ý và thông báo lỗi ghi vào chuỗi để kiểm tra; bản chạy thường vẫn hỏi và hiện lỗi. Bộ này không thay thế việc quan sát bố cục và thử bàn phím trên màn hình.
 
 Bộ test đối chiếu các giá trị gốc của `data/SieuThi.txt`. Nếu đã sửa dữ liệu này khi tập thao tác, khôi phục bản mẫu từ gói ZIP trước khi chạy test; nên tập trên một file có tên khác.
 
@@ -75,6 +82,7 @@ Có thể dùng `cmake -S . -B build/cmake`, `cmake --build build/cmake --config
 
 - `data/SieuThi.txt` là **một bản lưu chung** gồm sản phẩm, hóa đơn và chi tiết. Tồn kho trong file là số lượng **sau bán**; nạp file không trừ lại. Chọn gộp file thay cho gợi ý ba file trong kế hoạch để tránh lưu lệch kho và hóa đơn.
 - Chọn menu 4 để lưu; menu 0 lưu rồi thoát. Đọc lại file cần nhập `DOC`, vì thao tác này bỏ thay đổi chưa lưu. File hỏng khi khởi động sẽ được báo lỗi và chương trình dừng.
+- Với cửa sổ: bấm **Lưu dữ liệu** hoặc chọn lưu khi đóng. Dấu `*` trên tiêu đề nghĩa là chưa lưu. **Đọc lại file** hỏi xác nhận trước khi bỏ thay đổi và bản nháp. Nút lưu chỉ ghi các hóa đơn đã bấm **Thêm HD/Sửa HD**. Mỗi lần chỉ dùng một chương trình trên một file.
 - Có thể chạy trên file riêng: `.\build\SieuThi.exe data\ThuNghiem.txt`. File chưa tồn tại bắt đầu rỗng. Menu 1 của mỗi nghiệp vụ **nhập thêm nhiều đối tượng**, không xóa danh sách cũ.
 - Tiền dùng `long long`, đơn vị đồng; giá 1..1.000.000.000; tồn 0..1.000.000; số lượng bán 1..1.000.000; tối đa 1.000 sản phẩm, 1.000 hóa đơn, 1.000 dòng mỗi hóa đơn; tổng một hóa đơn tối đa 10^15 đồng. Nhờ đó tổng doanh thu tối đa 10^18, vẫn nằm trong `long long`.
 - Mã gồm A-Z, 0-9, `_`, `-`, tối đa 20 ký tự. Tên tối đa 80 byte UTF-8, loại 40 byte, đơn vị 20 byte; các trường không được rỗng hoặc chứa ký tự điều khiển.

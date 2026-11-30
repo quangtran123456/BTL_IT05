@@ -1,4 +1,5 @@
 #include "Test.h"
+#include <sstream>
 
 void testThongKe()
 {
@@ -48,6 +49,17 @@ void testThongKe()
     kiemTra(doanhThuTheoNgay(hd, "30/11/2026", "01/12/2026", tong) &&
                 tong == 10000,
             "TK18", "So sanh ngay qua ranh gioi thang");
+    std::ostringstream out;
+    int n = sanPhamGiaCucTri(sp, false, out);
+    kiemTra(n == 2 && out.str().find("SP04") != std::string::npos &&
+                out.str().find("SP06") != std::string::npos,
+            "TK19", "Dau ra cua so giu du hai san pham dong gia thap nhat");
+    out.str("");
+    inThongKeTongHop(sp, hd, out);
+    kiemTra(out.str().find("Tong doanh thu: 160000") != std::string::npos &&
+                out.str().find("So hoa don: 4") != std::string::npos,
+            "TK20",
+            "Dau ra cua so dung du lieu dang dung sau khi them hoa don");
     giaiPhongHoaDon(hd);
     giaiPhongSanPham(sp);
 }

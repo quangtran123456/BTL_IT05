@@ -42,3 +42,6 @@ TV1 sở hữu luôn `docSanPham` và `ghiSanPham`. TV3 mở file và truyền l
 Vì sao không xóa mã đã bán? Chi tiết hóa đơn còn tham chiếu mã đó. Vì sao không dùng `vector`? Bài này cần tự thể hiện thao tác danh sách liên kết đã học. Vì sao không đổi liên kết khi sắp? Đổi `data` đơn giản hơn; vẫn giữ được tất cả node và kết quả đúng.
 
 Khi thi: vẽ 3 node -> chạy tìm mã -> thêm SP07 -> sửa SP07 -> xóa SP07 -> chạy 4 tiêu chí sắp xếp -> giải thích một vòng lặp của thuật toán. Nội dung báo cáo phụ trách: phần 1, cấu trúc sản phẩm trong phần 2, thuật toán và test sản phẩm trong phần 3 đến 5.
+# Phần cửa sổ
+
+`GiaoDienSanPham.cpp` cũng thuộc người phụ trách sản phẩm. Đọc `taoTrangSanPham` để biết vị trí nút/ô, `xuLySanPham` để biết nút gọi hàm nào, `napBangSanPham` để thấy cách duyệt node đưa lên bảng. `chonSanPham` lấy mã dòng đã chọn rồi điền ô nhập. Thuật toán CRUD và Selection Sort vẫn nằm trong `SanPham.cpp`. Chi tiết chạy và demo ở `docs/HuongDanGiaoDien.md`.

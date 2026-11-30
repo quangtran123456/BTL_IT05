@@ -50,7 +50,7 @@ bool suaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& maCu,
 bool xoaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& ma,
                std::string& loi);
 bool hoaDonHopLe(const HoaDon& hd, const DanhSachSanPham& sp, std::string& loi);
-void inHoaDon(const HoaDon& hd);
+void inHoaDon(const HoaDon& hd, std::ostream& out = std::cout);
 void inDanhSachHoaDon(const DanhSachHoaDon& ds);
 int timTheoNgay(const DanhSachHoaDon& ds, const std::string& ngay);
 void giaiPhongChiTiet(HoaDon& hd);

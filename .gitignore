@@ -5,3 +5,4 @@ __pycache__/
 *.pdb
 *.ilk
 data/*.tmp
+data/ThuNghiem.txt

@@ -74,6 +74,51 @@ FUNCTIONS = {
     'testThongKe': 'Chạy nhóm test tổng, cực trị, đếm và các điều kiện.',
     'testLuuTru': 'Chạy nhóm test đọc/ghi, file lỗi và bảo toàn dữ liệu cũ.',
 }
+FUNCTIONS.update({
+    'sangRong':'Đổi chuỗi UTF-8 trong dữ liệu thành chuỗi wchar_t để Windows hiển thị đúng dấu.',
+    'sangUTF8':'Đổi chữ lấy từ control Windows về UTF-8 để lưu trong bản ghi C++.',
+    'taoDieuKhien':'Tạo một control con, đặt mã nhận diện, vị trí và font chữ.',
+    'taoNhan':'Tạo dòng nhãn chỉ để đọc trên cửa sổ.',
+    'taoO':'Tạo ô nhập một dòng và giới hạn độ dài được nhập.',
+    'taoNut':'Tạo nút bấm; mã id cho biết phải gọi chức năng nào.',
+    'taoBang':'Tạo bảng có cột, chọn cả dòng và có đường kẻ.',
+    'themCot':'Thêm tiêu đề và độ rộng cho một cột của bảng.',
+    'datO':'Ghi chuỗi vào một ô của bảng; cột 0 tạo dòng mới.',
+    'docO':'Đọc hết chữ trong một control và chuyển về UTF-8.',
+    'dienO':'Đặt nội dung hiển thị của ô hoặc nhãn từ chuỗi UTF-8.',
+    'docSo':'Phân tích toàn bộ ô nhập, từ chối ký tự thừa và số ngoài giới hạn.',
+    'luaChon':'Lấy chỉ số đang chọn trong hộp danh sách, bắt đầu từ 0.',
+    'themLuaChon':'Thêm một mục vào hộp chọn và chọn mục đầu nếu chưa có lựa chọn.',
+    'maDongChon':'Lấy mã ở cột đầu của dòng bảng đang chọn, không có thì trả chuỗi rỗng.',
+    'baoLoi':'Hiện hộp lỗi; riêng bản test lưu lỗi vào chuỗi để kiểm tra tự động.',
+    'hoi':'Hỏi Có hoặc Không trước thao tác; bản test tự trả Có trên dữ liệu thử.',
+    'baoDaSua':'Đánh dấu dữ liệu chưa lưu, thêm dấu sao ở tiêu đề và báo trạng thái.',
+    'luuFile':'Gọi hàm lưu chung; thành công mới bỏ dấu chưa lưu.',
+    'xuLyTrang':'Chuyển sự kiện từ trang con về cửa sổ chính để điều phối.',
+    'xuLyCuaSo':'Nhận sự kiện bấm nút, chọn dòng, đóng cửa sổ và gọi hàm phù hợp.',
+    'WinMain':'Điểm bắt đầu bản cửa sổ: nạp file, tạo control, xử lý sự kiện và dọn bộ nhớ.',
+    'taoTrangSanPham':'Tạo bảng, ô nhập và các nút của trang Sản phẩm.',
+    'napBangSanPham':'Duyệt danh sách sản phẩm và ghi các dòng thỏa bộ lọc lên bảng.',
+    'xoaOSanPham':'Làm trống ô sản phẩm để nhập mã mới, bỏ mã cũ đang sửa.',
+    'chonSanPham':'Tìm node theo mã của dòng đã chọn rồi điền các ô bên phải.',
+    'xuLySanPham':'Đọc ô nhập và gọi tìm, sắp xếp, thêm, sửa hoặc xóa sản phẩm theo mã nút.',
+    'taoTrangHoaDon':'Tạo bảng hóa đơn, các ô và bảng chi tiết bản nháp.',
+    'napChiTiet':'Hiện các node chi tiết trong bản nháp và tổng tiền hiện có.',
+    'coNhapHoaDon':'Kiểm tra có nội dung nháp chưa ghi hoặc ô hóa đơn đã đổi hay không.',
+    'boNhapHoaDon':'Giải phóng chi tiết nháp, làm trống mã và lấy ngày hiện tại.',
+    'napChonSanPham':'Nạp hộp chọn sản phẩm theo danh sách hiện tại kèm số tồn.',
+    'napBangHoaDon':'Duyệt hóa đơn và hiện những dòng thỏa mã hoặc ngày đang tìm.',
+    'chonHoaDon':'Chép từng dòng của hóa đơn đã chọn sang nháp độc lập, giữ tên và giá cũ.',
+    'chonDongHoaDon':'Đưa mã hàng và lượng của dòng chi tiết đã chọn vào các ô để dễ sửa.',
+    'xuLyHoaDon':'Điều khiển tìm, sửa bản nháp, ghi hóa đơn hoặc hủy và hoàn kho.',
+    'taoTrangThongKe':'Tạo hộp chọn nội dung, hai tham số và ô kết quả thống kê.',
+    'xuLyThongKe':'Kiểm tra tham số, gọi hàm thống kê có sẵn rồi hiện chuỗi kết quả.',
+    'kiemThuCuaSo':'Kiểm tra các sự kiện trên control thật bằng bản sao dữ liệu, ghi bảng PASS/FAIL.',
+    'bam':'Trong bộ test: gửi đúng sự kiện bấm nút đến cửa sổ chính.',
+    'dien':'Trong bộ test: tìm ô theo mã rồi đặt dữ liệu đầu vào.',
+    'chonMa':'Trong bộ test: tìm dòng bảng theo mã rồi chọn dòng đó.',
+    'kiem':'Ghi một kiểm tra sự kiện cửa sổ vào file kết quả và đếm lỗi.'
+})
 MEANINGS = {
     'head': 'địa chỉ node đầu', 'next': 'địa chỉ node tiếp theo', 'data': 'bản ghi trong node',
     'sp': 'danh sách hoặc bản ghi sản phẩm', 'hd': 'danh sách hoặc bản ghi hóa đơn',
@@ -113,7 +158,37 @@ LIBS = {'iostream':'nhập và xuất ra màn hình', 'string':'lưu và xử l�
         'sstream':'đọc hoặc ghép dữ liệu qua chuỗi', 'fstream':'đọc và ghi file',
         'iomanip':'quoted, độ chính xác và cách in số', 'filesystem':'đường dẫn và thao tác file/thư mục',
         'utility':'swap để đổi hai bản ghi', 'stdexcept':'báo lỗi khi hết đầu vào',
-        'system_error':'lưu mã lỗi file', 'windows.h':'mã hóa console và thay file trên Windows'}
+        'system_error':'lưu mã lỗi file', 'windows.h':'cửa sổ, control và các hàm hệ điều hành Windows',
+        'commctrl.h':'bảng ListView và các sự kiện chọn dòng', 'shellapi.h':'tách tham số dòng lệnh Windows có dấu cách',
+        'cstdio':'định dạng ngày bằng snprintf'}
+
+WINDOWS_API = {
+    'CreateWindowExW':'Tạo cửa sổ hoặc control Windows; các số sau là vị trí và kích thước.',
+    'SendMessageW':'Gửi yêu cầu tới control hoặc cửa sổ; mã thông điệp quyết định thao tác.',
+    'ShowWindow':'Hiện hoặc ẩn cửa sổ/trang đã tạo.',
+    'SetWindowTextW':'Thay chữ hiển thị của ô, nhãn hoặc tiêu đề cửa sổ.',
+    'GetWindowTextLengthW':'Lấy độ dài chữ để cấp đủ chỗ chứa.',
+    'GetWindowTextW':'Đọc nội dung Unicode đang hiển thị vào bộ đệm.',
+    'MessageBoxW':'Hiện hộp thông báo hoặc xác nhận và lấy nút người dùng chọn.',
+    'GetDlgItem':'Tìm control con theo mã id trong trang.',
+    'SetFocus':'Chuyển con trỏ nhập bàn phím đến ô cần sửa.',
+    'ListView_':'Thao tác bảng ListView; dữ liệu chính vẫn ở danh sách liên kết.',
+    'MultiByteToWideChar':'Đổi chuỗi UTF-8 thành wchar_t cho Windows.',
+    'WideCharToMultiByte':'Đổi chuỗi wchar_t thành UTF-8 để đưa về dữ liệu C++.',
+    'reinterpret_cast':'Chuyển kiểu mã nhận diện/con trỏ theo chữ ký hàm Windows.',
+    'GetMessageW':'Đợi thông điệp tiếp theo; kết quả 0 nghĩa là nhận lệnh kết thúc.',
+    'IsDialogMessageW':'Xử lý chuyển ô bằng Tab và phím điều hướng trong các control.',
+    'TranslateMessage':'Chuyển sự kiện phím thành ký tự để nhập vào ô.',
+    'DispatchMessageW':'Chuyển thông điệp đến hàm xử lý của cửa sổ tương ứng.',
+    'DefWindowProcW':'Nhờ Windows xử lý sự kiện mà chương trình không xử lý riêng.',
+    'DestroyWindow':'Hủy cửa sổ cùng các control con đã tạo.',
+    'PostQuitMessage':'Gửi lệnh kết thúc vòng lặp thông điệp.',
+    'RegisterClassW':'Đăng ký tên lớp cửa sổ và hàm nhận sự kiện của lớp đó.',
+    'CreateFontW':'Tạo font chữ dùng chung cho các nhãn và ô.',
+    'DeleteObject':'Giải phóng tài nguyên Windows đã tạo, ở đây là font chữ.',
+    'GetLocalTime':'Lấy ngày giờ hiện tại từ máy để điền ngày hóa đơn ban đầu.',
+    'std::snprintf':'Ghép ngày tháng thành chuỗi có đủ hai chữ số ngày và tháng.'
+}
 
 
 def words(line):
@@ -128,24 +203,29 @@ def explain(line, current):
     s = line.strip()
     if not s: return 'Dòng trống để tách các phần cho dễ đọc; không thực thi.'
     if s.startswith('//'): return 'Chú thích của tác giả; giúp hiểu ý định, không được máy thực thi.'
-    if s.startswith('#pragma'): return 'Chỉ nạp nội dung file .h này một lần trong mỗi đơn vị biên dịch.'
+    if s.startswith('#pragma once'): return 'Chỉ nạp nội dung file .h này một lần trong mỗi đơn vị biên dịch.'
+    if s.startswith('#pragma'): return 'Thiết lập liên kết hoặc manifest Windows theo chỉ dẫn của bộ biên dịch.'
     if s.startswith('#include'):
         name = re.search(r'[<"]([^>"]+)',s).group(1)
         return 'Nạp khai báo ' + (LIBS.get(name) or ('các hàm và kiểu dữ liệu trong ' + name)) + '.'
-    if s.startswith('#ifdef'): return 'Chỉ biên dịch nhánh kế tiếp nếu đang dùng Windows (_WIN32 được định nghĩa).'
-    if s.startswith('#else'): return 'Nhánh biên dịch dành cho hệ điều hành khác Windows.'
-    if s.startswith('#endif'): return 'Kết thúc khối điều kiện biên dịch theo hệ điều hành.'
-    if s.startswith('#define'): return 'Ngăn windows.h định nghĩa macro min/max, tránh xung đột tên trong C++.'
+    if s.startswith('#ifdef'): return 'Chỉ biên dịch khối kế tiếp khi macro ' + s.split()[-1] + ' đã được bật.'
+    if s.startswith('#ifndef'): return 'Chỉ biên dịch khối kế tiếp khi macro ' + s.split()[-1] + ' chưa được định nghĩa.'
+    if s.startswith('#else'): return 'Nhánh biên dịch khi điều kiện macro trước đó không đúng.'
+    if s.startswith('#endif'): return 'Kết thúc khối điều kiện biên dịch.'
+    if s.startswith('#define'):
+        return 'Đặt macro ' + s.split()[-1] + '; NOMINMAX tránh trùng min/max, UNICODE chọn hàm Windows dùng wchar_t.'
     if s.startswith('struct '):
         name = s.split()[1].strip('{;')
         if s.endswith(';') and '{' not in s: return 'Khai báo trước tên kiểu ' + name + ' để các hàm có thể nhận tham số kiểu này.'
         if name.startswith('Node'): return 'Định nghĩa một node: gồm dữ liệu và địa chỉ next để nối các node.'
         if name.startswith('DanhSach'): return 'Định nghĩa danh sách; chỉ cần head để nhớ node đầu. head rỗng nghĩa là danh sách rỗng.'
         return 'Định nghĩa kiểu bản ghi ' + name + '; các dòng sau là các thông tin cần lưu.'
-    declaration = re.match(r'(?:static\s+)?(?:void|bool|int|double|long long|std::string|Node\w+\*|SanPham)\s+(\w+)\(',s)
+    declaration = re.match(r'(?:static\s+)?(?:void|bool|int|double|HWND|LRESULT|long long|std::wstring|std::string|Node\w+\*|SanPham)\s+(?:(?:CALLBACK|WINAPI)\s+)?(\w+)\(',s)
     if declaration and declaration.group(1) in FUNCTIONS:
         name = declaration.group(1)
         return ('Khai báo giao diện hàm. ' if s.endswith(';') else 'Bắt đầu định nghĩa hàm. ') + FUNCTIONS[name]
+    for api, note in WINDOWS_API.items():
+        if api in s: return note
     if s in ('{','};','}'):
         return {'{':'Mở một khối lệnh; các biến tạo trong khối có phạm vi dùng ở đây.',
                 '}':'Đóng khối lệnh đang xét; tiếp tục ở lệnh sau khối.',
@@ -255,7 +335,7 @@ def actions(s):
 
 
 def main():
-    files = sorted(p for folder in ['DungChung','SanPham','HoaDon','ThongKe','ChuongTrinh','tests']
+    files = sorted(p for folder in ['DungChung','SanPham','HoaDon','ThongKe','ChuongTrinh','GiaoDien','tests']
                    for p in (ROOT/folder).iterdir() if p.suffix in ('.h','.cpp'))
     sections = []
     hashes = []
@@ -266,7 +346,7 @@ def main():
         rows = []
         current = ''
         for number, line in enumerate(lines,1):
-            match = re.match(r'(?:static\s+)?(?:void|bool|int|double|long long|std::string|Node\w+\*|SanPham)\s+(\w+)\(',line.strip())
+            match = re.match(r'(?:static\s+)?(?:void|bool|int|double|HWND|LRESULT|long long|std::wstring|std::string|Node\w+\*|SanPham)\s+(?:(?:CALLBACK|WINAPI)\s+)?(\w+)\(',line.strip())
             if match and match.group(1) in FUNCTIONS: current = match.group(1)
             note = explain(line,current)
             rows.append(f'<tr id="{anchor}-L{number}"><td class="num"><a href="#{anchor}-L{number}">{number}</a></td><td class="code"><code>{escape(line) or " "}</code></td><td>{escape(note)}</td></tr>')
@@ -290,7 +370,7 @@ def main():
         '.h và .cpp':'.h công bố kiểu/hàm để file khác gọi; .cpp chứa các bước thực hiện.',
         'O(n) và O(n²)':'Số bước tăng gần theo n hoặc n nhân n khi số phần tử tăng.',
     }.items())
-    options = ''.join(f'<option>{x}</option>' for x in ['DungChung','SanPham','HoaDon','ThongKe','ChuongTrinh','tests'])
+    options = ''.join(f'<option>{x}</option>' for x in ['DungChung','SanPham','HoaDon','ThongKe','ChuongTrinh','GiaoDien','tests'])
     nav = ''.join(f'<li><a href="#{re.sub(r"[^A-Za-z0-9]","_",p.relative_to(ROOT).as_posix())}">{p.relative_to(ROOT).as_posix()}</a></li>' for p in files)
     html = '''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giải thích từng dòng mã C++ đề 02</title>
 <style>body{font:16px/1.55 'Segoe UI',Arial,sans-serif;color:#17212b;margin:0 auto;max-width:1600px;padding:28px}h1,h2{color:#152c42}h2{scroll-margin-top:95px}p{max-width:1100px}.bar{position:sticky;top:0;background:#eef3f7;padding:12px;z-index:2;display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid #bbc8d2}select,input{font:inherit;padding:7px}input{width:350px}table{border-collapse:collapse;width:100%;margin:15px 0 45px;table-layout:fixed}td,th{padding:9px 12px;border:1px solid #d3dce4;vertical-align:top;overflow-wrap:anywhere}th{background:#e8eef4;text-align:left}th:first-child{width:48px}th:nth-child(2){width:49%}td.num{color:#64758a;font-size:13px}td.code{white-space:pre-wrap;background:#fafbfc}code{font:13px/1.6 Consolas,monospace}tr:target td{background:#fff1bb}li{display:inline-block;margin:4px 16px 4px 0}small{font-size:11px}a{color:#175989}@media(max-width:800px){body{padding:14px}table{table-layout:auto}th:nth-child(2){width:40%}code{font-size:11px}td{padding:6px}}@media print{.bar,nav{display:none}body{padding:0}table{font-size:10pt}code{font-size:8pt}h2{break-before:page}tr{break-inside:avoid}}</style>

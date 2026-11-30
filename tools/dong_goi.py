@@ -34,8 +34,10 @@ def main():
     assert set(expected_ids)==set(parser.ids) and len(parser.ids)==len(expected_ids)
     auto=list(csv.DictReader((ROOT/'docs/KetQuaTuDong.tsv').open(encoding='utf-8'),delimiter='\t'))
     ui=json.loads((ROOT/'docs/KetQuaConsole.json').read_text(encoding='utf-8'))
-    assert len(auto)==81 and all(x['Ket qua']=='PASS' for x in auto)
+    gui=list(csv.DictReader((ROOT/'docs/KetQuaGiaoDien.tsv').open(encoding='utf-8'),delimiter='\t'))
+    assert len(auto)==83 and all(x['Ket qua']=='PASS' for x in auto)
     assert len(ui)==13 and all(x['ket_qua']=='PASS' for x in ui)
+    assert len(gui)==15 and all(x['Ket qua']=='PASS' for x in gui)
     pages={}
     for f in (ROOT/'output/documents').glob('*.docx'):
         d=Document(f)
@@ -51,15 +53,16 @@ def main():
         for name in ['word/theme/theme1.xml','word/numbering.xml','word/webSettings.xml']:
             assert original.read(name)==final.read(name),name
     # Word them font Consolas vao fontTable khi cap nhat TOC/xuat PDF.
-    summary={'kiem_tra_ham':len(auto),'kich_ban_console':len(ui),'dong_ma_co_chu_giai':source_lines,
+    summary={'kiem_tra_ham':len(auto),'kich_ban_console':len(ui),'su_kien_cua_so':len(gui),'dong_ma_co_chu_giai':source_lines,
              'so_trang':pages,'kiem_tra_bo_cuc':'Da render va kiem tra anh tung trang sau khi chinh le va ngat trang',
              'moi_truong':'Windows MSVC C++17','file_tam_khong_dong_goi':True}
     (ROOT/'docs/KiemTraBanGiao.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
-    files=[ROOT/name for name in ['README.md','.gitignore','.clang-format','CMakeLists.txt','build.ps1','ChayChuongTrinh.bat']]
-    for folder in ['SanPham','HoaDon','ThongKe','ChuongTrinh','DungChung','tests','data','docs','tools']:
+    files=[ROOT/name for name in ['README.md','.gitignore','.clang-format','CMakeLists.txt','build.ps1','ChayChuongTrinh.bat','ChayConsole.bat','ChayDemo.bat']]
+    for folder in ['SanPham','HoaDon','ThongKe','ChuongTrinh','DungChung','GiaoDien','tests','docs','tools']:
         files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+    files.append(ROOT/'data/SieuThi.txt')
     files.extend((ROOT/'output/documents').glob('*.docx'))
-    files.extend([ROOT/'build/SieuThi.exe',ROOT/'build/KiemThu.exe'])
+    files.extend([ROOT/'build/SieuThi.exe',ROOT/'build/SieuThiGiaoDien.exe',ROOT/'build/KiemThu.exe',ROOT/'build/KiemThuGiaoDien.exe'])
     files.extend((ROOT/'build/test-console').glob('*/input.txt'))
     files.extend((ROOT/'build/test-console').glob('*/output.txt'))
     target=ROOT/'output/BTL_IT05_De02_Nhom3.zip'

@@ -27,3 +27,6 @@ Ngày: chuỗi `dd/mm/yyyy` không thể so sánh trực tiếp theo thứ tự 
 O(n) nghĩa là duyệt một lần theo số node; hai lần là O(2n), vẫn viết O(n). Không cần sắp xếp để tìm cực trị vì duyệt trực tiếp đơn giản và ít bước hơn. Các hàm thống kê không thay đổi danh sách. `const` nhắc người đọc rằng hàm chỉ đọc dữ liệu theo quy ước; con trỏ bên trong cấu trúc vẫn cần được dùng cẩn thận.
 
 Nội dung báo cáo phụ trách: Input/Output thống kê, thuật toán thống kê, menu, tích hợp, kiểm thử tổng thể, tổng hợp báo cáo, kết luận và tham khảo. Không trình bày toàn bộ nghiệp vụ hóa đơn thay TV2; chỉ giải thích giao diện gọi sang module đó.
+# Phần cửa sổ
+
+`GiaoDienThongKe.cpp` thuộc người phụ trách thống kê. `xuLyThongKe` đọc hai ô tham số, kiểm tra số/ngày, gọi hàm có sẵn trong `ThongKe.cpp`. Truyền `ostringstream` qua tham số `out` để lấy nội dung thành chuỗi đưa lên cửa sổ, không viết lại thuật toán tính. Cửa sổ chung và file ở `GiaoDien/` do người phụ trách tích hợp thực hiện. Hướng dẫn ở `docs/HuongDanGiaoDien.md`.

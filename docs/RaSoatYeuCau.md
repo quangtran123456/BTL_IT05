@@ -2,6 +2,8 @@
 
 Kết quả rà soát: chương trình có đủ các nhóm chức năng trong đề. Cài đặt bằng C++, dùng danh sách liên kết đơn tự viết. Chương trình chưa phải bài nộp cuối cùng về thông tin cá nhân: nhóm cần điền bìa và đổi tên thư mục theo hướng dẫn của lớp.
 
+Đã có giao diện cửa sổ Windows: mở `ChayChuongTrinh.bat`; tập trên bản sao bằng `ChayDemo.bat`. Xem `docs/HuongDanGiaoDien.md` để biết từng nút và kịch bản thi cho ba người. Các số menu dưới đây thuộc bản console; bản cửa sổ gọi cùng các hàm nghiệp vụ.
+
 | Yêu cầu | Đã có trong chương trình | Chỗ kiểm tra |
 |---|---|---|
 | Một cấu trúc dữ liệu đã học | Danh sách liên kết đơn cho sản phẩm, hóa đơn và chi tiết | Các struct Node, head, next và các hàm thêm/xóa |
@@ -32,5 +34,7 @@ Kế hoạch gợi ý ba file dữ liệu. Bản cài đặt dùng một file v�
 5. Chỗ chưa hiểu thì mở GiaiThichTungDong.html, chọn đúng nghiệp vụ và đối chiếu số dòng.
 
 Phần cần trình bày chính là các thư mục C++ SanPham, HoaDon, ThongKe, ChuongTrinh và DungChung. Test...cpp là mã kiểm tra. Các script Python tạo tài liệu không thuộc phần thuật toán của bài tập.
+
+Giao diện cũng chia theo nghiệp vụ, với `GiaoDienSanPham.cpp`, `GiaoDienHoaDon.cpp`, `GiaoDienThongKe.cpp` trong đúng thư mục của người phụ trách. `GiaoDien/` chứa cửa sổ chung, sự kiện, nút lưu/đọc và các hàm tạo control. Đây là phần bổ sung để demo trực quan. CTDL tự cài và Selection Sort vẫn nằm ở các file nghiệp vụ.
 
 Lần rà soát này đã thay so sánh số bằng phép trừ hai biểu thức đúng/sai bằng if/else, tách rõ lượng cũ/mới khi tính kho, bỏ giá trị -2 dùng để điều khiển menu và tránh chuyển đổi lại cùng từ khóa/ngày trong mỗi lượt duyệt. Chức năng không được thêm rộng hơn đề.

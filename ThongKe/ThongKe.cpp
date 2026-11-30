@@ -34,11 +34,11 @@ double trungBinhHoaDon(const DanhSachHoaDon& ds)
 }
 
 // Hai luot duyet: tim gia tri cuc tri, sau do in TAT CA phan tu dong hang.
-int sanPhamGiaCucTri(const DanhSachSanPham& ds, bool lonNhat)
+int sanPhamGiaCucTri(const DanhSachSanPham& ds, bool lonNhat, std::ostream& out)
 {
     if (!ds.head)
     {
-        std::cout << "Danh sach san pham rong.\n";
+        out << "Danh sach san pham rong.\n";
         return 0;
     }
     long long gia = ds.head->data.donGia;
@@ -55,18 +55,18 @@ int sanPhamGiaCucTri(const DanhSachSanPham& ds, bool lonNhat)
     {
         if (p->data.donGia == gia)
         {
-            inSanPham(p->data);
+            inSanPham(p->data, out);
             ++n;
         }
     }
     return n;
 }
 
-int hoaDonCucTri(const DanhSachHoaDon& ds, bool lonNhat)
+int hoaDonCucTri(const DanhSachHoaDon& ds, bool lonNhat, std::ostream& out)
 {
     if (!ds.head)
     {
-        std::cout << "Danh sach hoa don rong.\n";
+        out << "Danh sach hoa don rong.\n";
         return 0;
     }
     long long tien = ds.head->data.tongTien;
@@ -83,34 +83,35 @@ int hoaDonCucTri(const DanhSachHoaDon& ds, bool lonNhat)
     {
         if (p->data.tongTien == tien)
         {
-            inHoaDon(p->data);
+            inHoaDon(p->data, out);
             ++n;
         }
     }
     return n;
 }
 
-int tonDuoiNguong(const DanhSachSanPham& ds, int nguong)
+int tonDuoiNguong(const DanhSachSanPham& ds, int nguong, std::ostream& out)
 {
     int n = 0;
     for (NodeSanPham* p = ds.head; p; p = p->next)
     {
         if (p->data.tonKho < nguong)
         {
-            inSanPham(p->data);
+            inSanPham(p->data, out);
             ++n;
         }
     }
     return n;
 }
 
-int hetHang(const DanhSachSanPham& ds)
+int hetHang(const DanhSachSanPham& ds, std::ostream& out)
 {
     // Ton kho la so nguyen khong am, nen ton < 1 cung chinh la ton = 0.
-    return tonDuoiNguong(ds, 1);
+    return tonDuoiNguong(ds, 1, out);
 }
 
-int giaTrongKhoang(const DanhSachSanPham& ds, long long tu, long long den)
+int giaTrongKhoang(const DanhSachSanPham& ds, long long tu, long long den,
+                   std::ostream& out)
 {
     if (tu < 0 || tu > den)
     {
@@ -121,21 +122,22 @@ int giaTrongKhoang(const DanhSachSanPham& ds, long long tu, long long den)
     {
         if (p->data.donGia >= tu && p->data.donGia <= den)
         {
-            inSanPham(p->data);
+            inSanPham(p->data, out);
             ++n;
         }
     }
     return n;
 }
 
-int hoaDonTrenNguong(const DanhSachHoaDon& ds, long long nguong)
+int hoaDonTrenNguong(const DanhSachHoaDon& ds, long long nguong,
+                     std::ostream& out)
 {
     int n = 0;
     for (NodeHoaDon* p = ds.head; p; p = p->next)
     {
         if (p->data.tongTien > nguong)
         {
-            inHoaDon(p->data);
+            inHoaDon(p->data, out);
             ++n;
         }
     }
@@ -167,14 +169,15 @@ bool doanhThuTheoNgay(const DanhSachHoaDon& ds, const std::string& tu,
     return true;
 }
 
-void inThongKeTongHop(const DanhSachSanPham& sp, const DanhSachHoaDon& hd)
+void inThongKeTongHop(const DanhSachSanPham& sp, const DanhSachHoaDon& hd,
+                      std::ostream& out)
 {
-    std::cout << "Tong doanh thu: " << tongDoanhThu(hd) << " VND\n"
-              << "Tong ton kho: " << tongTonKho(sp) << '\n'
-              << "Trung binh hoa don: " << std::fixed << std::setprecision(2)
-              << trungBinhHoaDon(hd) << " VND\n"
-              << "So ma san pham: " << demSanPham(sp) << '\n'
-              << "So hoa don: " << demHoaDon(hd) << '\n';
+    out << "Tong doanh thu: " << tongDoanhThu(hd) << " VND\n"
+        << "Tong ton kho: " << tongTonKho(sp) << '\n'
+        << "Trung binh hoa don: " << std::fixed << std::setprecision(2)
+        << trungBinhHoaDon(hd) << " VND\n"
+        << "So ma san pham: " << demSanPham(sp) << '\n'
+        << "So hoa don: " << demHoaDon(hd) << '\n';
 }
 
 void menuThongKe(const DanhSachSanPham& sp, const DanhSachHoaDon& hd)

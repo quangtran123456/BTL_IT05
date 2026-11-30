@@ -11,11 +11,32 @@ SanPham.cpp
 HoaDon.cpp
 ThongKe.cpp
 LuuTru.cpp
+GiaoDien.cpp
+GiaoDienSanPham.cpp
+GiaoDienHoaDon.cpp
+GiaoDienThongKe.cpp
+Generating Code...
+TienIch.cpp
+SanPham.cpp
+HoaDon.cpp
+ThongKe.cpp
+LuuTru.cpp
 TestMain.cpp
 TestSanPham.cpp
 TestHoaDon.cpp
 TestThongKe.cpp
 TestLuuTru.cpp
+Generating Code...
+TienIch.cpp
+SanPham.cpp
+HoaDon.cpp
+ThongKe.cpp
+LuuTru.cpp
+GiaoDien.cpp
+GiaoDienSanPham.cpp
+GiaoDienHoaDon.cpp
+GiaoDienThongKe.cpp
+TestGiaoDien.cpp
 Generating Code...
 [PASS] SP01 Tim va dem danh sach rong
 [PASS] SP02 Them dau va cuoi danh sach
@@ -117,6 +138,8 @@ Hoa don HD04 | 01/12/2026
 Tong tien: 10000 VND
 [PASS] TK17 In tat ca hoa don dong hang nho nhat
 [PASS] TK18 So sanh ngay qua ranh gioi thang
+[PASS] TK19 Dau ra cua so giu du hai san pham dong gia thap nhat
+[PASS] TK20 Dau ra cua so dung du lieu dang dung sau khi them hoa don
 [PASS] FILE01 Luu va doc du lieu rong
 [PASS] FILE02 Luu doc khop tat ca truong khong tru kho lan hai
 [PASS] FILE03 Ghi de file cu va nap nhieu lan khong nhan doi
@@ -136,5 +159,6 @@ Tong tien: 10000 VND
 [PASS] FILE07 Khong luu tong tien sai
 [PASS] FILE08 File cu van nguyen sau khi luu that bai
 
-KET QUA: 81 PASS, 0 FAIL
-Da tao build/SieuThi.exe
+KET QUA: 83 PASS, 0 FAIL
+Kiem thu giao dien: 15 PASS
+Da tao build/SieuThiGiaoDien.exe (cua so) va build/SieuThi.exe (console)

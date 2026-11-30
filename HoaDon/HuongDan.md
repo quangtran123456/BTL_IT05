@@ -40,3 +40,6 @@ Khi đọc file, không gọi `themHoaDon`, vì hàm đó trừ kho. Bộ nạp 
 ## Chuẩn bị thi
 
 Vẽ danh sách lồng nhau -> tính 2 dòng tiền bằng tay -> chạy thêm HD04 -> sửa tăng và giảm -> thử hết hàng -> xóa để hoàn kho. Giải thích vì sao giữ giá cũ và vì sao kiểm tra toàn bộ trước khi sửa kho. Nội dung báo cáo: cấu trúc hóa đơn và chi tiết ở phần 2, thuật toán hóa đơn ở phần 3, code và test liên quan ở phần 4 và 5.
+# Phần cửa sổ
+
+`GiaoDienHoaDon.cpp` cũng thuộc người phụ trách hóa đơn. `banNhap` sở hữu danh sách chi tiết riêng. `chonHoaDon` chép từng node vào nháp; `xuLyHoaDon` thêm/bỏ dòng và gọi hàm ghi hóa đơn. Nút Thêm HD/Sửa HD mới cập nhật kho; chọn dòng và sửa nháp chưa cập nhật kho. `boNhapHoaDon` giải phóng các node nháp. Chi tiết thao tác và demo ở `docs/HuongDanGiaoDien.md`.

@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <iosfwd>
+#include <iostream>
 
 struct SanPham
 {
@@ -32,7 +33,8 @@ bool suaSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd,
                 const std::string& maCu, const SanPham& moi, std::string& loi);
 bool xoaSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd,
                 const std::string& ma, std::string& loi);
-void inSanPham(const SanPham& sp);
+// out cho phep in ra console hoac lay chuoi de hien tren cua so.
+void inSanPham(const SanPham& sp, std::ostream& out = std::cout);
 void inDanhSachSanPham(const DanhSachSanPham& ds);
 int timTheoTen(const DanhSachSanPham& ds, const std::string& tuKhoa);
 // 1: ma, 2: ten, 3: don gia, 4: ton kho. Doi du lieu, khong doi lien ket.
