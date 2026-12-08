@@ -1,11 +1,10 @@
 #include "HoaDon.h"
 #include "TienIch.h"
-#include <iostream>
 #include <iomanip>
 
 NodeHoaDon* timHoaDon(const DanhSachHoaDon& ds, const std::string& ma)
 {
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
+    for (NodeHoaDon* p = ds.head; p != nullptr; p = p->next)
     {
         if (p->data.ma == ma)
         {
@@ -17,7 +16,7 @@ NodeHoaDon* timHoaDon(const DanhSachHoaDon& ds, const std::string& ma)
 
 NodeChiTiet* timChiTiet(const HoaDon& hd, const std::string& maSP)
 {
-    for (NodeChiTiet* p = hd.chiTiet; p; p = p->next)
+    for (NodeChiTiet* p = hd.chiTiet; p != nullptr; p = p->next)
     {
         if (p->data.maSP == maSP)
         {
@@ -30,7 +29,7 @@ NodeChiTiet* timChiTiet(const HoaDon& hd, const std::string& maSP)
 int demHoaDon(const DanhSachHoaDon& ds)
 {
     int n = 0;
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
+    for (NodeHoaDon* p = ds.head; p != nullptr; p = p->next)
     {
         ++n;
     }
@@ -39,9 +38,9 @@ int demHoaDon(const DanhSachHoaDon& ds)
 
 bool daDuocBan(const DanhSachHoaDon& ds, const std::string& maSP)
 {
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
+    for (NodeHoaDon* p = ds.head; p != nullptr; p = p->next)
     {
-        if (timChiTiet(p->data, maSP))
+        if (timChiTiet(p->data, maSP) != nullptr)
         {
             return true;
         }
@@ -49,327 +48,84 @@ bool daDuocBan(const DanhSachHoaDon& ds, const std::string& maSP)
     return false;
 }
 
-bool themDong(HoaDon& nhap, const DanhSachSanPham& sp, const std::string& maSP,
-              int soLuong, std::string& loi, const HoaDon* cu)
+// Noi mot dong hang vao cuoi danh sach chi tiet va cong vao tong tien.
+void themChiTiet(HoaDon& hd, const ChiTietHoaDon& ct)
 {
-    loi.clear();
+    NodeChiTiet* node = new NodeChiTiet{ct, nullptr};
+    if (hd.chiTiet == nullptr)
+    {
+        hd.chiTiet = node;
+    }
+    else
+    {
+        NodeChiTiet* p = hd.chiTiet;
+        while (p->next != nullptr)
+        {
+            p = p->next;
+        }
+        p->next = node;
+    }
+    hd.tongTien += ct.donGia * ct.soLuong;
+}
+
+// Them dong hang theo ma san pham, lay ten va gia hien tai cua san pham.
+bool themDong(HoaDon& hd, const DanhSachSanPham& sp, const std::string& maSP,
+              int soLuong, std::string& loi)
+{
     NodeSanPham* p = timSanPham(sp, maSP);
-    if (!p)
+    if (p == nullptr)
     {
         loi = "Khong co ma san pham nay.";
         return false;
     }
-    if (soLuong <= 0 || soLuong > MAX_SO_LUONG)
+    if (soLuong <= 0)
     {
-        loi = "So luong khong hop le.";
+        loi = "So luong phai lon hon 0.";
         return false;
     }
-    if (timChiTiet(nhap, maSP))
+    if (timChiTiet(hd, maSP) != nullptr)
     {
-        loi = "Mot san pham chi nhap mot dong.";
-        return false;
-    }
-    int n = 0;
-    for (NodeChiTiet* q = nhap.chiTiet; q; q = q->next)
-    {
-        ++n;
-    }
-    if (n >= MAX_DOI_TUONG)
-    {
-        loi = "Qua nhieu dong chi tiet.";
+        loi = "San pham da co trong hoa don.";
         return false;
     }
     ChiTietHoaDon ct;
     ct.maSP = maSP;
     ct.tenSP = p->data.ten;
     ct.donGia = p->data.donGia;
-    if (cu != nullptr)
-    {
-        NodeChiTiet* dongCu = timChiTiet(*cu, maSP);
-        if (dongCu != nullptr)
-        {
-            ct.tenSP = dongCu->data.tenSP;
-            ct.donGia = dongCu->data.donGia;
-        }
-    }
     ct.soLuong = soLuong;
-    long long tien = ct.donGia * soLuong;
-    if (tien > MAX_TONG_HD - nhap.tongTien)
-    {
-        loi = "Tong hoa don vuot gioi han.";
-        return false;
-    }
-    NodeChiTiet* node = new NodeChiTiet{ct, nullptr};
-    if (!nhap.chiTiet)
-    {
-        nhap.chiTiet = node;
-    }
-    else
-    {
-        NodeChiTiet* q = nhap.chiTiet;
-        while (q->next)
-        {
-            q = q->next;
-        }
-        q->next = node;
-    }
-    nhap.tongTien += tien;
+    themChiTiet(hd, ct);
     return true;
 }
 
-bool hoaDonHopLe(const HoaDon& hd, const DanhSachSanPham& sp, std::string& loi)
+bool xoaDong(HoaDon& hd, const std::string& maSP)
 {
-    loi.clear();
-    if (!maHopLe(hd.ma) || !ngayHopLe(hd.ngay) || !hd.chiTiet)
-    {
-        loi = "Ma, ngay hoac danh sach chi tiet khong hop le.";
-        return false;
-    }
-    long long tong = 0;
-    int n = 0;
-    for (NodeChiTiet* p = hd.chiTiet; p; p = p->next)
-    {
-        const ChiTietHoaDon& ct = p->data;
-        if (++n > MAX_DOI_TUONG || !timSanPham(sp, ct.maSP) ||
-            !chuoiHopLe(ct.tenSP) || ct.donGia <= 0 ||
-            ct.donGia > MAX_DON_GIA || ct.soLuong <= 0 ||
-            ct.soLuong > MAX_SO_LUONG)
-        {
-            loi = "Chi tiet hoa don khong hop le.";
-            return false;
-        }
-        for (NodeChiTiet* q = p->next; q; q = q->next)
-        {
-            if (q->data.maSP == ct.maSP)
-            {
-                loi = "Trung san pham trong hoa don.";
-                return false;
-            }
-        }
-        long long tien = ct.donGia * ct.soLuong;
-        if (tien > MAX_TONG_HD - tong)
-        {
-            loi = "Tong hoa don vuot gioi han.";
-            return false;
-        }
-        tong += tien;
-    }
-    if (tong != hd.tongTien)
-    {
-        loi = "Tong tien khong khop chi tiet.";
-        return false;
-    }
-    return true;
-}
-
-// Khong co hoa don hoac khong co dong san pham thi so luong la 0.
-static int soLuongTrongHoaDon(const HoaDon* hd, const std::string& maSP)
-{
-    if (hd == nullptr)
-    {
-        return 0;
-    }
-    NodeChiTiet* dong = timChiTiet(*hd, maSP);
-    if (dong == nullptr)
-    {
-        return 0;
-    }
-    return dong->data.soLuong;
-}
-
-// Kho sau thay doi = kho hien tai + luong cu - luong moi.
-// Kiem tra TAT CA san pham truoc. Chua thay doi du lieu trong vong lap nay.
-static bool kiemTraKho(const DanhSachSanPham& sp, const HoaDon* cu,
-                       const HoaDon* moi, std::string& loi)
-{
-    for (NodeSanPham* p = sp.head; p; p = p->next)
-    {
-        int soLuongCu = soLuongTrongHoaDon(cu, p->data.ma);
-        int soLuongMoi = soLuongTrongHoaDon(moi, p->data.ma);
-        long long tonMoi =
-            static_cast<long long>(p->data.tonKho) + soLuongCu - soLuongMoi;
-        if (tonMoi < 0 || tonMoi > MAX_SO_LUONG)
-        {
-            loi = "Khong du hang hoac hoan kho vuot gioi han: " + p->data.ma;
-            return false;
-        }
-    }
-    return true;
-}
-
-static void capNhatKho(DanhSachSanPham& sp, const HoaDon* cu, const HoaDon* moi)
-{
-    for (NodeSanPham* p = sp.head; p; p = p->next)
-    {
-        int soLuongCu = soLuongTrongHoaDon(cu, p->data.ma);
-        int soLuongMoi = soLuongTrongHoaDon(moi, p->data.ma);
-        p->data.tonKho = p->data.tonKho + soLuongCu - soLuongMoi;
-    }
-}
-
-bool themHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, HoaDon& nhap,
-                std::string& loi)
-{
-    loi.clear();
-    if (timHoaDon(ds, nhap.ma))
-    {
-        loi = "Trung ma hoa don.";
-        return false;
-    }
-    if (demHoaDon(ds) >= MAX_DOI_TUONG)
-    {
-        loi = "Danh sach hoa don da day.";
-        return false;
-    }
-    if (!hoaDonHopLe(nhap, sp, loi) || !kiemTraKho(sp, nullptr, &nhap, loi))
-    {
-        return false;
-    }
-    NodeHoaDon* node = new NodeHoaDon{nhap, nullptr};
-    capNhatKho(sp, nullptr, &nhap);
-    if (!ds.head)
-    {
-        ds.head = node;
-    }
-    else
-    {
-        NodeHoaDon* p = ds.head;
-        while (p->next)
-        {
-            p = p->next;
-        }
-        p->next = node;
-    }
-    nhap.chiTiet = nullptr;
-    nhap.tongTien = 0;
-    return true;
-}
-
-bool suaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& maCu,
-               HoaDon& nhap, std::string& loi)
-{
-    loi.clear();
-    NodeHoaDon* p = timHoaDon(ds, maCu);
-    if (!p)
-    {
-        loi = "Khong tim thay hoa don.";
-        return false;
-    }
-    if (nhap.chiTiet == p->data.chiTiet)
-    {
-        loi = "Can tao ban nhap doc lap.";
-        return false;
-    }
-    if (nhap.ma != maCu && timHoaDon(ds, nhap.ma))
-    {
-        loi = "Trung ma hoa don.";
-        return false;
-    }
-    if (!hoaDonHopLe(nhap, sp, loi))
-    {
-        return false;
-    }
-    for (NodeChiTiet* q = nhap.chiTiet; q; q = q->next)
-    {
-        NodeChiTiet* cu = timChiTiet(p->data, q->data.maSP);
-        if (cu && (cu->data.donGia != q->data.donGia ||
-                   cu->data.tenSP != q->data.tenSP))
-        {
-            loi = "Phai giu ten va gia ban cu cua dong da co.";
-            return false;
-        }
-    }
-    if (!kiemTraKho(sp, &p->data, &nhap, loi))
-    {
-        return false;
-    }
-    capNhatKho(sp, &p->data, &nhap);
-    giaiPhongChiTiet(p->data);
-    p->data = nhap;
-    nhap.chiTiet = nullptr;
-    nhap.tongTien = 0;
-    return true;
-}
-
-bool xoaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& ma,
-               std::string& loi)
-{
-    loi.clear();
-    NodeHoaDon* p = ds.head;
-    NodeHoaDon* truoc = nullptr;
-    while (p && p->data.ma != ma)
+    NodeChiTiet* truoc = nullptr;
+    NodeChiTiet* p = hd.chiTiet;
+    while (p != nullptr && p->data.maSP != maSP)
     {
         truoc = p;
         p = p->next;
     }
-    if (!p)
-    {
-        loi = "Khong tim thay hoa don.";
-        return false;
-    }
-    if (!kiemTraKho(sp, &p->data, nullptr, loi))
+    if (p == nullptr)
     {
         return false;
     }
-    capNhatKho(sp, &p->data, nullptr);
-    if (truoc)
+    if (truoc == nullptr)
     {
-        truoc->next = p->next;
+        hd.chiTiet = p->next;
     }
     else
     {
-        ds.head = p->next;
+        truoc->next = p->next;
     }
-    giaiPhongChiTiet(p->data);
+    hd.tongTien -= p->data.donGia * p->data.soLuong;
     delete p;
     return true;
 }
 
-void inHoaDon(const HoaDon& hd, std::ostream& out)
-{
-    out << "Hoa don " << hd.ma << " | " << hd.ngay << '\n';
-    for (NodeChiTiet* p = hd.chiTiet; p; p = p->next)
-    {
-        out << "  " << p->data.maSP << " | " << p->data.tenSP << " | "
-            << p->data.soLuong << " x " << p->data.donGia << " = "
-            << p->data.soLuong * p->data.donGia << '\n';
-    }
-    out << "Tong tien: " << hd.tongTien << " VND\n";
-}
-
-void inDanhSachHoaDon(const DanhSachHoaDon& ds)
-{
-    if (!ds.head)
-    {
-        std::cout << "Danh sach hoa don rong.\n";
-    }
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
-    {
-        inHoaDon(p->data);
-    }
-}
-
-int timTheoNgay(const DanhSachHoaDon& ds, const std::string& ngay)
-{
-    int n = 0;
-    if (!ngayHopLe(ngay))
-    {
-        return 0;
-    }
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
-    {
-        if (p->data.ngay == ngay)
-        {
-            inHoaDon(p->data);
-            ++n;
-        }
-    }
-    return n;
-}
-
 void giaiPhongChiTiet(HoaDon& hd)
 {
-    while (hd.chiTiet)
+    while (hd.chiTiet != nullptr)
     {
         NodeChiTiet* p = hd.chiTiet;
         hd.chiTiet = p->next;
@@ -378,9 +134,183 @@ void giaiPhongChiTiet(HoaDon& hd)
     hd.tongTien = 0;
 }
 
+static bool hoaDonHopLe(const HoaDon& hd, std::string& loi)
+{
+    if (!maHopLe(hd.ma))
+    {
+        loi = "Ma hoa don khong hop le.";
+        return false;
+    }
+    if (!ngayHopLe(hd.ngay))
+    {
+        loi = "Ngay phai dung dang dd/mm/yyyy.";
+        return false;
+    }
+    if (hd.chiTiet == nullptr)
+    {
+        loi = "Hoa don phai co it nhat mot dong hang.";
+        return false;
+    }
+    return true;
+}
+
+// Kiem tra kho con du hang cho tat ca dong hang cua hoa don.
+static bool duHang(const DanhSachSanPham& sp, const HoaDon& hd,
+                   std::string& loi)
+{
+    for (NodeChiTiet* q = hd.chiTiet; q != nullptr; q = q->next)
+    {
+        NodeSanPham* p = timSanPham(sp, q->data.maSP);
+        if (p == nullptr || p->data.tonKho < q->data.soLuong)
+        {
+            loi = "Khong du hang: " + q->data.maSP;
+            return false;
+        }
+    }
+    return true;
+}
+
+// Ban hang: tru so luong cua tung dong hang khoi ton kho.
+static void truKho(DanhSachSanPham& sp, const HoaDon& hd)
+{
+    for (NodeChiTiet* q = hd.chiTiet; q != nullptr; q = q->next)
+    {
+        timSanPham(sp, q->data.maSP)->data.tonKho -= q->data.soLuong;
+    }
+}
+
+// Huy ban: cong tra so luong cua tung dong hang vao ton kho.
+static void hoanKho(DanhSachSanPham& sp, const HoaDon& hd)
+{
+    for (NodeChiTiet* q = hd.chiTiet; q != nullptr; q = q->next)
+    {
+        timSanPham(sp, q->data.maSP)->data.tonKho += q->data.soLuong;
+    }
+}
+
+bool themHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, HoaDon& moi,
+                std::string& loi)
+{
+    if (!hoaDonHopLe(moi, loi))
+    {
+        return false;
+    }
+    if (timHoaDon(ds, moi.ma) != nullptr)
+    {
+        loi = "Trung ma hoa don.";
+        return false;
+    }
+    if (!duHang(sp, moi, loi))
+    {
+        return false;
+    }
+    truKho(sp, moi);
+    NodeHoaDon* node = new NodeHoaDon{moi, nullptr};
+    if (ds.head == nullptr)
+    {
+        ds.head = node;
+    }
+    else
+    {
+        NodeHoaDon* p = ds.head;
+        while (p->next != nullptr)
+        {
+            p = p->next;
+        }
+        p->next = node;
+    }
+    // Cac dong hang da thuoc ve node moi, ban nhap khong giu nua.
+    moi.chiTiet = nullptr;
+    moi.tongTien = 0;
+    return true;
+}
+
+// Sua hoa don: tra hang cua hoa don cu ve kho, roi ban lai theo hoa don moi.
+bool suaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& maCu,
+               HoaDon& moi, std::string& loi)
+{
+    NodeHoaDon* p = timHoaDon(ds, maCu);
+    if (p == nullptr)
+    {
+        loi = "Khong tim thay hoa don.";
+        return false;
+    }
+    if (!hoaDonHopLe(moi, loi))
+    {
+        return false;
+    }
+    if (moi.ma != maCu && timHoaDon(ds, moi.ma) != nullptr)
+    {
+        loi = "Trung ma hoa don.";
+        return false;
+    }
+    hoanKho(sp, p->data);
+    if (!duHang(sp, moi, loi))
+    {
+        truKho(sp, p->data); // khong du hang thi tra kho ve nhu cu
+        return false;
+    }
+    truKho(sp, moi);
+    giaiPhongChiTiet(p->data);
+    p->data = moi;
+    moi.chiTiet = nullptr;
+    moi.tongTien = 0;
+    return true;
+}
+
+bool xoaHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp, const std::string& ma,
+               std::string& loi)
+{
+    NodeHoaDon* truoc = nullptr;
+    NodeHoaDon* p = ds.head;
+    while (p != nullptr && p->data.ma != ma)
+    {
+        truoc = p;
+        p = p->next;
+    }
+    if (p == nullptr)
+    {
+        loi = "Khong tim thay hoa don.";
+        return false;
+    }
+    hoanKho(sp, p->data);
+    if (truoc == nullptr)
+    {
+        ds.head = p->next;
+    }
+    else
+    {
+        truoc->next = p->next;
+    }
+    giaiPhongChiTiet(p->data);
+    delete p;
+    return true;
+}
+
+bool hoaDonKhop(const HoaDon& hd, int kieuTim, const std::string& tuKhoa)
+{
+    if (kieuTim == 0)
+    {
+        return hd.ma == tuKhoa;
+    }
+    return hd.ngay == tuKhoa;
+}
+
+void inHoaDon(const HoaDon& hd, std::ostream& out)
+{
+    out << "Hoa don " << hd.ma << " | " << hd.ngay << '\n';
+    for (NodeChiTiet* p = hd.chiTiet; p != nullptr; p = p->next)
+    {
+        out << "  " << p->data.maSP << " | " << p->data.tenSP << " | "
+            << p->data.soLuong << " x " << p->data.donGia << " = "
+            << p->data.soLuong * p->data.donGia << '\n';
+    }
+    out << "Tong tien: " << hd.tongTien << " VND\n";
+}
+
 void giaiPhongHoaDon(DanhSachHoaDon& ds)
 {
-    while (ds.head)
+    while (ds.head != nullptr)
     {
         NodeHoaDon* p = ds.head;
         ds.head = p->next;
@@ -389,141 +319,14 @@ void giaiPhongHoaDon(DanhSachHoaDon& ds)
     }
 }
 
-static void nhapHoaDon(HoaDon& nhap, const DanhSachSanPham& sp,
-                       const HoaDon* cu)
-{
-    nhap.ma = nhapChuoi("Ma hoa don: ");
-    nhap.ngay = nhapChuoi("Ngay dd/mm/yyyy: ");
-    int n = static_cast<int>(nhapSo("So dong san pham: ", 1, MAX_DOI_TUONG));
-    for (int i = 0; i < n;)
-    {
-        std::string ma = nhapChuoi("Ma san pham (0 de huy ca hoa don): ");
-        if (ma == "0")
-        {
-            giaiPhongChiTiet(nhap);
-            return;
-        }
-        int sl = static_cast<int>(nhapSo("So luong: ", 1, MAX_SO_LUONG));
-        std::string loi;
-        if (themDong(nhap, sp, ma, sl, loi, cu))
-        {
-            ++i;
-        }
-        else
-        {
-            std::cout << loi << '\n';
-        }
-    }
-}
-
-void menuHoaDon(DanhSachHoaDon& ds, DanhSachSanPham& sp)
-{
-    while (true)
-    {
-        std::cout << "\nHOA DON\n";
-        std::cout << "1. Nhap nhieu hoa don\n";
-        std::cout << "2. In danh sach\n";
-        std::cout << "3. Them\n";
-        std::cout << "4. Sua toan bo noi dung\n";
-        std::cout << "5. Xoa va hoan kho\n";
-        std::cout << "6. Tim ma\n";
-        std::cout << "7. Tim ngay\n";
-        std::cout << "0. Quay lai\n";
-        int c = static_cast<int>(nhapSo("Chon: ", 0, 7));
-        if (!c)
-        {
-            return;
-        }
-        if (c == 1 || c == 3 || c == 4)
-        {
-            if (!sp.head)
-            {
-                std::cout << "Can nhap san pham truoc.\n";
-                continue;
-            }
-            std::string maCu;
-            NodeHoaDon* cu = nullptr;
-            if (c == 4)
-            {
-                maCu = nhapChuoi("Ma hoa don can sua: ");
-                cu = timHoaDon(ds, maCu);
-                if (!cu)
-                {
-                    std::cout << "Khong tim thay.\n";
-                    continue;
-                }
-            }
-            int n = c == 1 ? static_cast<int>(nhapSo(
-                                 "So hoa don nhap them: ", 1, MAX_DOI_TUONG))
-                           : 1;
-            for (int i = 0; i < n; ++i)
-            {
-                HoaDon nhap;
-                try
-                {
-                    nhapHoaDon(nhap, sp, cu ? &cu->data : nullptr);
-                }
-                catch (...)
-                {
-                    giaiPhongChiTiet(nhap);
-                    throw;
-                }
-                if (!nhap.chiTiet)
-                {
-                    std::cout << "Da huy.\n";
-                    continue;
-                }
-                std::string loi;
-                bool ok = c == 4 ? suaHoaDon(ds, sp, maCu, nhap, loi)
-                                 : themHoaDon(ds, sp, nhap, loi);
-                std::cout << (ok ? "Da ghi nhan hoa don." : loi) << '\n';
-                giaiPhongChiTiet(nhap);
-            }
-        }
-        if (c == 2)
-        {
-            inDanhSachHoaDon(ds);
-        }
-        if (c == 5)
-        {
-            std::string ma = nhapChuoi("Ma hoa don can xoa: "), loi;
-            std::cout << (xoaHoaDon(ds, sp, ma, loi) ? "Da xoa va hoan kho."
-                                                     : loi)
-                      << '\n';
-        }
-        if (c == 6)
-        {
-            NodeHoaDon* p = timHoaDon(ds, nhapChuoi("Ma can tim: "));
-            if (p)
-            {
-                inHoaDon(p->data);
-            }
-            else
-            {
-                std::cout << "Khong tim thay.\n";
-            }
-        }
-        if (c == 7)
-        {
-            std::string ngay = nhapChuoi("Ngay dd/mm/yyyy: ");
-            if (!ngayHopLe(ngay))
-            {
-                std::cout << "Ngay khong hop le.\n";
-            }
-            else if (!timTheoNgay(ds, ngay))
-            {
-                std::cout << "Khong tim thay.\n";
-            }
-        }
-    }
-}
-
+// Dinh dang: HOADON n, moi hoa don co dong "ma" "ngay" soDong, sau do soDong
+// dong "maSP" "tenSP" donGia soLuong.
 bool docHoaDon(std::istream& in, DanhSachHoaDon& ds, const DanhSachSanPham& sp,
                std::string& loi)
 {
     std::string nhan;
     int n;
-    if (!(in >> nhan >> n) || nhan != "HOADON" || n < 0 || n > MAX_DOI_TUONG)
+    if (!(in >> nhan >> n) || nhan != "HOADON" || n < 0)
     {
         loi = "Khoi HOADON khong hop le.";
         return false;
@@ -532,50 +335,44 @@ bool docHoaDon(std::istream& in, DanhSachHoaDon& ds, const DanhSachSanPham& sp,
     {
         HoaDon x;
         int soDong;
-        if (!(in >> std::quoted(x.ma) >> std::quoted(x.ngay) >> x.tongTien >>
-              soDong) ||
-            soDong < 1 || soDong > MAX_DOI_TUONG || timHoaDon(ds, x.ma))
+        if (!(in >> std::quoted(x.ma) >> std::quoted(x.ngay) >> soDong))
         {
-            loi = "Tieu de hoa don sai hoac trung ma.";
+            loi = "Thieu hoac sai thong tin hoa don.";
             return false;
         }
-        NodeChiTiet* cuoi = nullptr;
         for (int j = 0; j < soDong; ++j)
         {
             ChiTietHoaDon ct;
             if (!(in >> std::quoted(ct.maSP) >> std::quoted(ct.tenSP) >>
-                  ct.donGia >> ct.soLuong))
+                  ct.donGia >> ct.soLuong) ||
+                timSanPham(sp, ct.maSP) == nullptr || ct.soLuong <= 0)
             {
-                loi = "Thieu hoac sai chi tiet hoa don.";
+                loi = "Sai chi tiet cua hoa don " + x.ma + ".";
                 giaiPhongChiTiet(x);
                 return false;
             }
-            NodeChiTiet* node = new NodeChiTiet{ct, nullptr};
-            if (cuoi)
-            {
-                cuoi->next = node;
-            }
-            else
-            {
-                x.chiTiet = node;
-            }
-            cuoi = node;
+            themChiTiet(x, ct);
         }
-        if (!hoaDonHopLe(x, sp, loi))
+        if (timHoaDon(ds, x.ma) != nullptr)
+        {
+            loi = "Trung ma hoa don " + x.ma + ".";
+            giaiPhongChiTiet(x);
+            return false;
+        }
+        if (!hoaDonHopLe(x, loi))
         {
             giaiPhongChiTiet(x);
             return false;
         }
-        // Kho trong file la kho sau ban; chi noi node, khong goi themHoaDon.
         NodeHoaDon* node = new NodeHoaDon{x, nullptr};
-        if (!ds.head)
+        if (ds.head == nullptr)
         {
             ds.head = node;
         }
         else
         {
             NodeHoaDon* p = ds.head;
-            while (p->next)
+            while (p->next != nullptr)
             {
                 p = p->next;
             }
@@ -588,16 +385,16 @@ bool docHoaDon(std::istream& in, DanhSachHoaDon& ds, const DanhSachSanPham& sp,
 void ghiHoaDon(std::ostream& out, const DanhSachHoaDon& ds)
 {
     out << "HOADON " << demHoaDon(ds) << '\n';
-    for (NodeHoaDon* p = ds.head; p; p = p->next)
+    for (NodeHoaDon* p = ds.head; p != nullptr; p = p->next)
     {
-        int n = 0;
-        for (NodeChiTiet* q = p->data.chiTiet; q; q = q->next)
+        int soDong = 0;
+        for (NodeChiTiet* q = p->data.chiTiet; q != nullptr; q = q->next)
         {
-            ++n;
+            ++soDong;
         }
         out << std::quoted(p->data.ma) << ' ' << std::quoted(p->data.ngay)
-            << ' ' << p->data.tongTien << ' ' << n << '\n';
-        for (NodeChiTiet* q = p->data.chiTiet; q; q = q->next)
+            << ' ' << soDong << '\n';
+        for (NodeChiTiet* q = p->data.chiTiet; q != nullptr; q = q->next)
         {
             out << std::quoted(q->data.maSP) << ' '
                 << std::quoted(q->data.tenSP) << ' ' << q->data.donGia << ' '

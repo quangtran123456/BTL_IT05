@@ -1,8 +1,5 @@
 build/
-tmp/
-__pycache__/
+.vs/
 *.obj
 *.pdb
 *.ilk
-data/*.tmp
-data/ThuNghiem.txt

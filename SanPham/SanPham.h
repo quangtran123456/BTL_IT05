@@ -1,7 +1,6 @@
 #pragma once
-#include <string>
-#include <iosfwd>
 #include <iostream>
+#include <string>
 
 struct SanPham
 {
@@ -13,6 +12,7 @@ struct SanPham
     int tonKho = 0;
 };
 
+// Danh sach lien ket don luu san pham.
 struct NodeSanPham
 {
     SanPham data;
@@ -23,6 +23,7 @@ struct DanhSachSanPham
 {
     NodeSanPham* head = nullptr;
 };
+
 struct DanhSachHoaDon;
 
 NodeSanPham* timSanPham(const DanhSachSanPham& ds, const std::string& ma);
@@ -33,14 +34,12 @@ bool suaSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd,
                 const std::string& maCu, const SanPham& moi, std::string& loi);
 bool xoaSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd,
                 const std::string& ma, std::string& loi);
-// out cho phep in ra console hoac lay chuoi de hien tren cua so.
-void inSanPham(const SanPham& sp, std::ostream& out = std::cout);
-void inDanhSachSanPham(const DanhSachSanPham& ds);
-int timTheoTen(const DanhSachSanPham& ds, const std::string& tuKhoa);
-// 1: ma, 2: ten, 3: don gia, 4: ton kho. Doi du lieu, khong doi lien ket.
-void sapXepSanPham(DanhSachSanPham& ds, int tieuChi, bool tang = true);
+// Tim kiem: kieuTim 0 = dung ma, 1 = ten chua tu khoa (khong phan biet hoa
+// thuong).
+bool sanPhamKhop(const SanPham& sp, int kieuTim, const std::string& tuKhoa);
+// Sap xep: tieuChi 1 = ma, 2 = ten, 3 = don gia, 4 = ton kho.
+void sapXepSanPham(DanhSachSanPham& ds, int tieuChi, bool tang);
+void inSanPham(const SanPham& sp, std::ostream& out);
 void giaiPhongSanPham(DanhSachSanPham& ds);
-// Doc vao danh sach tam do LuuTru tao. Loi thi ben goi don danh sach tam.
 bool docSanPham(std::istream& in, DanhSachSanPham& ds, std::string& loi);
 void ghiSanPham(std::ostream& out, const DanhSachSanPham& ds);
-void menuSanPham(DanhSachSanPham& ds, const DanhSachHoaDon& hd);

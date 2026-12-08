@@ -10,24 +10,37 @@ static HWND cacOSP[6];
 static std::string maCuSP;
 static bool dangLocSP = false;
 
+static void xoaOSanPham()
+{
+    maCuSP.clear();
+    ListView_SetItemState(bangSP, -1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+    for (int i = 0; i < 6; ++i)
+    {
+        dienO(cacOSP[i], "");
+    }
+}
+
+static void dienSanPham(const SanPham& sp)
+{
+    maCuSP = sp.ma;
+    dienO(cacOSP[0], sp.ma);
+    dienO(cacOSP[1], sp.ten);
+    dienO(cacOSP[2], sp.loai);
+    dienO(cacOSP[3], sp.donVi);
+    dienO(cacOSP[4], std::to_string(sp.donGia));
+    dienO(cacOSP[5], std::to_string(sp.tonKho));
+}
+
 void napBangSanPham()
 {
     ListView_DeleteAllItems(bangSP);
     int dong = 0;
-    std::string tu = docO(timSP);
+    int dongCu = -1;
+    std::string tuKhoa = docO(timSP);
     for (NodeSanPham* p = dsSanPham.head; p; p = p->next)
     {
         const SanPham& sp = p->data;
-        bool hop = !dangLocSP;
-        if (dangLocSP && luaChon(kieuTimSP) == 0)
-        {
-            hop = sp.ma == tu;
-        }
-        if (dangLocSP && luaChon(kieuTimSP) == 1)
-        {
-            hop = chuThuong(sp.ten).find(chuThuong(tu)) != std::string::npos;
-        }
-        if (!hop)
+        if (dangLocSP && !sanPhamKhop(sp, luaChon(kieuTimSP), tuKhoa))
         {
             continue;
         }
@@ -37,20 +50,25 @@ void napBangSanPham()
         datO(bangSP, dong, 3, sp.donVi);
         datO(bangSP, dong, 4, std::to_string(sp.donGia));
         datO(bangSP, dong, 5, std::to_string(sp.tonKho));
+        if (sp.ma == maCuSP)
+        {
+            dongCu = dong;
+        }
         ++dong;
+    }
+    if (dongCu >= 0)
+    {
+        // Kho co the vua doi sau khi ghi hoa don; khong giu so ton cu tren o.
+        NodeSanPham* p = timSanPham(dsSanPham, maCuSP);
+        dienSanPham(p->data);
+        ListView_SetItemState(bangSP, dongCu, LVIS_SELECTED, LVIS_SELECTED);
+    }
+    else if (!maCuSP.empty())
+    {
+        xoaOSanPham();
     }
     dienO(demSP, "Dang hien: " + std::to_string(dong) + " / " +
                      std::to_string(demSanPham(dsSanPham)) + " san pham");
-}
-
-static void xoaOSanPham()
-{
-    maCuSP.clear();
-    for (int i = 0; i < 6; ++i)
-    {
-        dienO(cacOSP[i], "");
-    }
-    SetFocus(cacOSP[0]);
 }
 
 void chonSanPham()
@@ -60,13 +78,7 @@ void chonSanPham()
     {
         return;
     }
-    maCuSP = p->data.ma;
-    dienO(cacOSP[0], p->data.ma);
-    dienO(cacOSP[1], p->data.ten);
-    dienO(cacOSP[2], p->data.loai);
-    dienO(cacOSP[3], p->data.donVi);
-    dienO(cacOSP[4], std::to_string(p->data.donGia));
-    dienO(cacOSP[5], std::to_string(p->data.tonKho));
+    dienSanPham(p->data);
 }
 
 void xuLySanPham(int id)
@@ -100,6 +112,7 @@ void xuLySanPham(int id)
     if (id == 103)
     {
         xoaOSanPham();
+        SetFocus(cacOSP[0]);
         return;
     }
     std::string loi;
@@ -166,20 +179,20 @@ void xuLySanPham(int id)
 
 void taoTrangSanPham(HWND trang)
 {
-    kieuTimSP = taoDieuKhien(trang, L"COMBOBOX", L"", 0, 18, 4, 120, 140,
+    kieuTimSP = taoDieuKhien(trang, L"COMBOBOX", L"", 111, 18, 4, 120, 140,
                              CBS_DROPDOWNLIST | WS_TABSTOP);
     themLuaChon(kieuTimSP, L"Tìm theo mã");
     themLuaChon(kieuTimSP, L"Tìm theo tên");
     timSP = taoO(trang, 110, 148, 4, 270, 80);
     taoNut(trang, L"Tìm", 100, 428, 4, 80);
     taoNut(trang, L"Hiện tất cả", 101, 518, 4, 155);
-    tieuChiSP = taoDieuKhien(trang, L"COMBOBOX", L"", 0, 18, 48, 210, 180,
+    tieuChiSP = taoDieuKhien(trang, L"COMBOBOX", L"", 112, 18, 48, 210, 180,
                              CBS_DROPDOWNLIST | WS_TABSTOP);
     themLuaChon(tieuChiSP, L"Sắp xếp theo mã");
     themLuaChon(tieuChiSP, L"Sắp xếp theo tên");
     themLuaChon(tieuChiSP, L"Sắp xếp theo giá");
     themLuaChon(tieuChiSP, L"Sắp xếp theo tồn kho");
-    thuTuSP = taoDieuKhien(trang, L"COMBOBOX", L"", 0, 240, 48, 125, 120,
+    thuTuSP = taoDieuKhien(trang, L"COMBOBOX", L"", 113, 240, 48, 125, 120,
                            CBS_DROPDOWNLIST | WS_TABSTOP);
     themLuaChon(thuTuSP, L"Tăng dần");
     themLuaChon(thuTuSP, L"Giảm dần");

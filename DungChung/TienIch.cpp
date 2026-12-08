@@ -1,44 +1,18 @@
 #include "TienIch.h"
-#include <iostream>
-#include <sstream>
-#include <stdexcept>
 
 bool maHopLe(const std::string& ma)
 {
-    if (ma.empty() || ma.size() > 20)
+    if (ma.empty())
     {
         return false;
     }
-    for (char c : ma)
-    {
-        if (!((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' ||
-              c == '-'))
-        {
-            return false;
-        }
-    }
-    return true;
+    return ma.find(' ') == std::string::npos;
 }
 
-bool chuoiHopLe(const std::string& s, int gioiHan)
+bool chuoiHopLe(const std::string& s)
 {
-    if (s.empty() || s.size() > static_cast<size_t>(gioiHan))
-    {
-        return false;
-    }
-    bool coChu = false;
-    for (unsigned char c : s)
-    {
-        if (c < 32 || c == 127)
-        {
-            return false;
-        }
-        if (c != ' ')
-        {
-            coChu = true;
-        }
-    }
-    return coChu;
+    // Hop le khi co it nhat mot ky tu khac dau cach.
+    return s.find_first_not_of(' ') != std::string::npos;
 }
 
 bool ngayHopLe(const std::string& ngay)
@@ -54,24 +28,27 @@ bool ngayHopLe(const std::string& ngay)
             return false;
         }
     }
-    int d = std::stoi(ngay.substr(0, 2)), m = std::stoi(ngay.substr(3, 2));
+    int d = std::stoi(ngay.substr(0, 2));
+    int m = std::stoi(ngay.substr(3, 2));
     int y = std::stoi(ngay.substr(6, 4));
-    if (y < 1900 || m < 1 || m > 12 || d < 1)
+    if (m < 1 || m > 12 || d < 1)
     {
         return false;
     }
     int soNgay[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     if (y % 400 == 0 || (y % 4 == 0 && y % 100 != 0))
     {
-        soNgay[2] = 29;
+        soNgay[2] = 29; // nam nhuan
     }
     return d <= soNgay[m];
 }
 
 int khoaNgay(const std::string& ngay)
 {
-    return std::stoi(ngay.substr(6, 4)) * 10000 +
-           std::stoi(ngay.substr(3, 2)) * 100 + std::stoi(ngay.substr(0, 2));
+    int d = std::stoi(ngay.substr(0, 2));
+    int m = std::stoi(ngay.substr(3, 2));
+    int y = std::stoi(ngay.substr(6, 4));
+    return y * 10000 + m * 100 + d;
 }
 
 std::string chuThuong(std::string s)
@@ -84,35 +61,4 @@ std::string chuThuong(std::string s)
         }
     }
     return s;
-}
-
-std::string nhapChuoi(const std::string& nhac)
-{
-    std::cout << nhac;
-    std::string s;
-    if (!std::getline(std::cin, s))
-    {
-        throw std::runtime_error("Ket thuc nhap (EOF).");
-    }
-    size_t dau = s.find_first_not_of(" \t\r");
-    if (dau == std::string::npos)
-    {
-        return "";
-    }
-    return s.substr(dau, s.find_last_not_of(" \t\r") - dau + 1);
-}
-
-long long nhapSo(const std::string& nhac, long long nho, long long lon)
-{
-    while (true)
-    {
-        std::istringstream in(nhapChuoi(nhac));
-        long long n;
-        char du;
-        if ((in >> n) && !(in >> du) && n >= nho && n <= lon)
-        {
-            return n;
-        }
-        std::cout << "Nhap so nguyen trong [" << nho << ", " << lon << "].\n";
-    }
 }

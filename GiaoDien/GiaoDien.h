@@ -18,10 +18,6 @@ extern DanhSachHoaDon dsHoaDon;
 extern HWND cuaSoChinh;
 extern HFONT phongChu;
 extern bool daThayDoi;
-#ifdef KIEM_THU_GIAO_DIEN
-extern std::string loiGiaoDien;
-int kiemThuCuaSo(HWND sanPham, HWND hoaDon, HWND thongKe);
-#endif
 
 HWND taoDieuKhien(HWND cha, const wchar_t* lop, const wchar_t* chu, int id,
                   int x, int y, int rong, int cao, DWORD kieu = 0);

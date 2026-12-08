@@ -44,7 +44,7 @@ static void napChiTiet()
           "Tong hoa don: " + std::to_string(banNhap.tongTien) + " dong");
 }
 
-void boNhapHoaDon()
+static void datLaiNhapHoaDon()
 {
     giaiPhongChiTiet(banNhap);
     maCuHD.clear();
@@ -65,6 +65,13 @@ void boNhapHoaDon()
     }
 }
 
+void boNhapHoaDon()
+{
+    datLaiNhapHoaDon();
+    // Bo chon de nguoi dung co the bam lai chinh hoa don vua xem.
+    ListView_SetItemState(bangHD, -1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+}
+
 void napChonSanPham()
 {
     SendMessageW(chonSP, CB_RESETCONTENT, 0, 0);
@@ -80,11 +87,10 @@ void napBangHoaDon()
 {
     ListView_DeleteAllItems(bangHD);
     int dong = 0;
-    std::string tu = docO(timHD);
+    std::string tuKhoa = docO(timHD);
     for (NodeHoaDon* p = dsHoaDon.head; p; p = p->next)
     {
-        if (dangLocHD && ((luaChon(kieuTimHD) == 0 && p->data.ma != tu) ||
-                          (luaChon(kieuTimHD) == 1 && p->data.ngay != tu)))
+        if (dangLocHD && !hoaDonKhop(p->data, luaChon(kieuTimHD), tuKhoa))
         {
             continue;
         }
@@ -99,24 +105,37 @@ void chonHoaDon()
 {
     std::string ma = maDongChon(bangHD);
     NodeHoaDon* p = timHoaDon(dsHoaDon, ma);
-    if (!p)
+    if (!p || ma == maCuHD)
     {
         return;
     }
     if (coNhapHoaDon() && !hoi(L"Bỏ bản nháp chưa ghi để xem hóa đơn đã chọn?"))
     {
+        // Neu khong bo nhap, dong duoc chon phai khop hoa don dang sua.
+        ListView_SetItemState(bangHD, -1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+        if (!maCuHD.empty())
+        {
+            std::wstring maCu = sangRong(maCuHD);
+            LVFINDINFOW tim = {};
+            tim.flags = LVFI_STRING;
+            tim.psz = maCu.c_str();
+            int dongCu = ListView_FindItem(bangHD, -1, &tim);
+            if (dongCu >= 0)
+            {
+                ListView_SetItemState(bangHD, dongCu, LVIS_SELECTED,
+                                      LVIS_SELECTED);
+            }
+        }
         return;
     }
-    boNhapHoaDon();
+    datLaiNhapHoaDon();
     maCuHD = ma;
     dienO(maHD, p->data.ma);
     dienO(ngayHD, p->data.ngay);
-    std::string loi;
     for (NodeChiTiet* q = p->data.chiTiet; q; q = q->next)
     {
-        // Sao chep tung node; khong dung chung con tro voi hoa don goc.
-        themDong(banNhap, dsSanPham, q->data.maSP, q->data.soLuong, loi,
-                 &p->data);
+        // Sao chep tung dong hang sang ban nhap (giu gia luc ban).
+        themChiTiet(banNhap, q->data);
     }
     napChiTiet();
 }
@@ -147,7 +166,7 @@ void xuLyHoaDon(int id)
     std::string loi;
     if (id == 200)
     {
-        if (!chuoiHopLe(docO(timHD), 20) ||
+        if (!chuoiHopLe(docO(timHD)) ||
             (luaChon(kieuTimHD) == 1 && !ngayHopLe(docO(timHD))))
         {
             baoLoi("Nhap ma hoac ngay hop le dd/mm/yyyy.");
@@ -191,10 +210,7 @@ void xuLyHoaDon(int id)
         {
             return;
         }
-        NodeHoaDon* cu = timHoaDon(dsHoaDon, maCuHD);
-        const HoaDon* hoaDonCu = cu ? &cu->data : nullptr;
-        if (!themDong(banNhap, dsSanPham, sp->data.ma, static_cast<int>(so),
-                      loi, hoaDonCu))
+        if (!themDong(banNhap, dsSanPham, sp->data.ma, (int)so, loi))
         {
             baoLoi(loi);
             return;
@@ -205,29 +221,11 @@ void xuLyHoaDon(int id)
     }
     if (id == 204)
     {
-        std::string ma = maDongChon(bangNhap);
-        NodeChiTiet* p = banNhap.chiTiet;
-        NodeChiTiet* truoc = nullptr;
-        while (p && p->data.maSP != ma)
-        {
-            truoc = p;
-            p = p->next;
-        }
-        if (!p)
+        if (!xoaDong(banNhap, maDongChon(bangNhap)))
         {
             baoLoi("Chon dong hang trong bang chi tiet de bo.");
             return;
         }
-        banNhap.tongTien -= p->data.donGia * p->data.soLuong;
-        if (truoc)
-        {
-            truoc->next = p->next;
-        }
-        else
-        {
-            banNhap.chiTiet = p->next;
-        }
-        delete p;
         daSuaNhap = true;
         napChiTiet();
         return;
@@ -292,7 +290,7 @@ void xuLyHoaDon(int id)
 
 void taoTrangHoaDon(HWND trang)
 {
-    kieuTimHD = taoDieuKhien(trang, L"COMBOBOX", L"", 0, 18, 4, 118, 140,
+    kieuTimHD = taoDieuKhien(trang, L"COMBOBOX", L"", 215, 18, 4, 118, 140,
                              CBS_DROPDOWNLIST | WS_TABSTOP);
     themLuaChon(kieuTimHD, L"Tìm mã HD");
     themLuaChon(kieuTimHD, L"Tìm ngày");

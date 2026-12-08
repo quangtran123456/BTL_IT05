@@ -16,9 +16,6 @@ bool daThayDoi = false;
 static HWND cacTrang[3] = {};
 static HWND trangThai = nullptr;
 static std::filesystem::path fileDuLieu;
-#ifdef KIEM_THU_GIAO_DIEN
-std::string loiGiaoDien;
-#endif
 
 std::wstring sangRong(const std::string& chu)
 {
@@ -162,23 +159,14 @@ std::string maDongChon(HWND bang)
 
 void baoLoi(const std::string& loi)
 {
-#ifdef KIEM_THU_GIAO_DIEN
-    loiGiaoDien = loi;
-#else
     MessageBoxW(cuaSoChinh, sangRong(loi).c_str(), L"Kiểm tra dữ liệu",
                 MB_OK | MB_ICONWARNING);
-#endif
 }
 
 bool hoi(const wchar_t* chu)
 {
-#ifdef KIEM_THU_GIAO_DIEN
-    (void)chu;
-    return true;
-#else
     return MessageBoxW(cuaSoChinh, chu, L"Xác nhận",
                        MB_YESNO | MB_ICONQUESTION) == IDYES;
-#endif
 }
 
 void baoDaSua(const wchar_t* chu)
@@ -336,8 +324,25 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int hienThi)
 {
     int soThamSo = 0;
     LPWSTR* thamSo = CommandLineToArgvW(GetCommandLineW(), &soThamSo);
+    if (!thamSo)
+    {
+        baoLoi("Khong doc duoc tham so khoi dong.");
+        return 1;
+    }
+    if (soThamSo > 2)
+    {
+        LocalFree(thamSo);
+        baoLoi("Cach dung: SieuThiGiaoDien.exe [duong_dan_file]");
+        return 1;
+    }
     wchar_t duongDan[32768] = {};
-    GetModuleFileNameW(nullptr, duongDan, 32768);
+    DWORD soKyTu = GetModuleFileNameW(nullptr, duongDan, 32768);
+    if (soKyTu == 0 || soKyTu >= 32768)
+    {
+        LocalFree(thamSo);
+        baoLoi("Khong xac dinh duoc thu muc chuong trinh.");
+        return 1;
+    }
     fileDuLieu = std::filesystem::path(duongDan).parent_path().parent_path() /
                  L"data/SieuThi.txt";
     if (soThamSo == 2)
@@ -345,27 +350,27 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int hienThi)
         fileDuLieu = thamSo[1];
     }
     LocalFree(thamSo);
-#ifdef KIEM_THU_GIAO_DIEN
-    std::filesystem::path mau = fileDuLieu;
-    fileDuLieu = "build/test-gui-auto/SieuThi.txt";
-    std::filesystem::create_directories(fileDuLieu.parent_path());
-    std::filesystem::copy_file(
-        mau, fileDuLieu, std::filesystem::copy_options::overwrite_existing);
-#endif
-    if (soThamSo > 2)
+    std::string loi;
+    std::error_code loiFile;
+    bool coFile = std::filesystem::exists(fileDuLieu, loiFile);
+    if (loiFile)
     {
-        baoLoi("Cach dung: SieuThiGiaoDien.exe [duong_dan_file]");
+        baoLoi("Khong truy cap duoc duong dan du lieu.");
         return 1;
     }
-    std::string loi;
-    if (std::filesystem::exists(fileDuLieu) &&
-        !docDuLieu(fileDuLieu, dsSanPham, dsHoaDon, loi))
+    if (coFile && !docDuLieu(fileDuLieu, dsSanPham, dsHoaDon, loi))
     {
         baoLoi("Khong nap duoc file: " + loi);
         return 1;
     }
     INITCOMMONCONTROLSEX controls = {sizeof(controls), ICC_LISTVIEW_CLASSES};
-    InitCommonControlsEx(&controls);
+    if (!InitCommonControlsEx(&controls))
+    {
+        baoLoi("Khong khoi tao duoc cac bang du lieu Windows.");
+        giaiPhongHoaDon(dsHoaDon);
+        giaiPhongSanPham(dsSanPham);
+        return 1;
+    }
     phongChu =
         CreateFontW(-16, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                     DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
@@ -414,18 +419,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int hienThi)
         taoNhan(cuaSoChinh, L"Sẵn sàng. Chọn dòng trong bảng để xem hoặc sửa.",
                 18, 655, 1000);
     ShowWindow(cacTrang[0], SW_SHOW);
-#ifdef KIEM_THU_GIAO_DIEN
-    int ketQuaTest = kiemThuCuaSo(cacTrang[0], cacTrang[1], cacTrang[2]);
-    boNhapHoaDon();
-    giaiPhongHoaDon(dsHoaDon);
-    giaiPhongSanPham(dsSanPham);
-    DestroyWindow(cuaSoChinh);
-    DeleteObject(phongChu);
-    return ketQuaTest;
-#endif
     ShowWindow(cuaSoChinh, hienThi);
     MSG msg = {};
-    while (GetMessageW(&msg, nullptr, 0, 0) > 0)
+    int trangThaiTin;
+    while ((trangThaiTin = GetMessageW(&msg, nullptr, 0, 0)) > 0)
     {
         if (!IsDialogMessageW(cuaSoChinh, &msg))
         {
@@ -437,5 +434,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int hienThi)
     giaiPhongHoaDon(dsHoaDon);
     giaiPhongSanPham(dsSanPham);
     DeleteObject(phongChu);
+    if (trangThaiTin == -1)
+    {
+        return 1;
+    }
     return static_cast<int>(msg.wParam);
 }
