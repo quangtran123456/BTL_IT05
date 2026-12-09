@@ -2,7 +2,7 @@
 
 bool maHopLe(const std::string& ma)
 {
-    if (ma.empty())
+    if (ma.empty() || ma.size() > 20)
     {
         return false;
     }

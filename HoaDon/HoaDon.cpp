@@ -161,7 +161,12 @@ static bool duHang(const DanhSachSanPham& sp, const HoaDon& hd,
     for (NodeChiTiet* q = hd.chiTiet; q != nullptr; q = q->next)
     {
         NodeSanPham* p = timSanPham(sp, q->data.maSP);
-        if (p == nullptr || p->data.tonKho < q->data.soLuong)
+        if (p == nullptr)
+        {
+            loi = "San pham " + q->data.maSP + " khong con trong danh sach.";
+            return false;
+        }
+        if (p->data.tonKho < q->data.soLuong)
         {
             loi = "Khong du hang: " + q->data.maSP;
             return false;
